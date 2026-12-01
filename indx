@@ -1,0 +1,1936 @@
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ข้าวมันไก่โกหยก | สูตรไหหลำต้นตำรับ ตั้งแต่ พ.ศ. 2521</title>
+
+  <!-- Google Fonts: Prompt & IBM Plex Sans Thai สำหรับภาษาไทยที่สวยงามและอ่านง่าย -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=Prompt:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- ตั้งค่า Design Tokens และธีมสีสำหรับร้านข้าวมันไก่สไตล์ร่วมสมัยอย่างปลอดภัย -->
+  <script>
+    let tailwindConfigured = false;
+    function initTailwindConfig() {
+      try {
+        if (!tailwindConfigured && typeof window !== 'undefined' && typeof window.tailwind !== 'undefined') {
+          window.tailwind.config = {
+            theme: {
+              extend: {
+                fontFamily: {
+                  display: ['"Prompt"', 'sans-serif'],
+                  sans: ['"IBM Plex Sans Thai"', 'sans-serif'],
+                },
+                colors: {
+                  cream: {
+                    50: '#FDFBF7',
+                    100: '#FAF5EC',
+                    200: '#F2E7D5',
+                  },
+                  soy: {
+                    700: '#4A3427',
+                    800: '#352319',
+                    900: '#23160F',
+                  },
+                  ginger: {
+                    400: '#E89B42',
+                    500: '#D47E22',
+                    600: '#B56312',
+                  },
+                  jade: {
+                    50: '#EEF6F3',
+                    600: '#2E6A58',
+                    700: '#225244',
+                    800: '#193D32',
+                  }
+                },
+                boxShadow: {
+                  'warm': '0 12px 32px -8px rgba(53, 35, 25, 0.10)',
+                  'warm-lg': '0 20px 45px -12px rgba(53, 35, 25, 0.16)',
+                }
+              }
+            }
+          };
+          tailwindConfigured = true;
+        }
+      } catch (err) {
+        console.error('Error initializing Tailwind config:', err);
+      }
+    }
+  </script>
+
+  <!-- Tailwind CSS CDN พร้อมเรียกใช้การตั้งค่าเมื่อโหลดเสร็จ -->
+  <script src="https://cdn.tailwindcss.com" onload="initTailwindConfig()"></script>
+  <script>
+    initTailwindConfig();
+    window.addEventListener('load', initTailwindConfig);
+  </script>
+
+  <style>
+    /* สไตล์พื้นฐานและการตกแต่งเสริม */
+    body {
+      background-color: #FDFBF7;
+      color: #23160F;
+      font-family: 'IBM Plex Sans Thai', sans-serif;
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Prompt', sans-serif;
+    }
+
+    /* ลวดลายพื้นหลังแบบลายกระเบื้องจีนโบราณบางๆ */
+    .heritage-pattern {
+      background-image: radial-gradient(rgba(212, 126, 34, 0.08) 1.5px, transparent 1.5px);
+      background-size: 24px 24px;
+    }
+
+    /* แอนิเมชันไอร้อนลอยขึ้นจากจานข้าวมันไก่ */
+    @keyframes steamRise {
+      0% {
+        transform: translateY(6px) scale(0.95);
+        opacity: 0;
+      }
+      45% {
+        opacity: 0.65;
+      }
+      100% {
+        transform: translateY(-22px) scale(1.12);
+        opacity: 0;
+      }
+    }
+
+    .steam-1 { animation: steamRise 3.2s ease-in-out infinite; }
+    .steam-2 { animation: steamRise 3.6s ease-in-out infinite 0.9s; }
+    .steam-3 { animation: steamRise 3.0s ease-in-out infinite 1.7s; }
+
+    /* แอนิเมชันลอยตัวนุ่มนวล */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+    .float-slow {
+      animation: floatSlow 4.5s ease-in-out infinite;
+    }
+
+    /* ซ่อน Scrollbar ในแถบหมวดหมู่บนมือถือ */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FAF5EC;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #D9C5AD;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #C4A582;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-ginger-400/30 selection:text-soy-900">
+
+  <!-- ==================== 1. แถบนำทางด้านบน (Sticky Navbar) ==================== -->
+  <header class="sticky top-0 z-40 bg-cream-50/90 backdrop-blur-md border-b border-cream-200/80 transition-all">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-18 py-3">
+        <!-- โลโก้ร้าน -->
+        <a href="#home" class="flex items-center gap-3 group">
+          <div class="w-11 h-11 rounded-2xl bg-jade-700 text-cream-50 flex items-center justify-center shadow-md group-hover:scale-105 transition-transform">
+            <!-- ไอคอนชามและตะเกียบ -->
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 11h16a8 8 0 0 1-16 0Z"/>
+              <path d="M9 19h6"/>
+              <path d="M13 3l5 5"/>
+              <path d="M10 3l5 5"/>
+            </svg>
+          </div>
+          <div>
+            <div class="font-display font-bold text-lg leading-tight text-soy-900 tracking-tight">ข้าวมันไก่โกหยก</div>
+            <div class="text-xs text-ginger-600 font-medium tracking-wide">สูตรไหหลำต้นตำรับ • พ.ศ. 2521</div>
+          </div>
+        </a>
+
+        <!-- ลิงก์นำทาง (Desktop) -->
+        <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-soy-700">
+          <a href="#home" class="hover:text-ginger-600 transition-colors">หน้าแรก</a>
+          <a href="#story" class="hover:text-ginger-600 transition-colors">เคล็ดลับความอร่อย</a>
+          <a href="#menu" class="hover:text-ginger-600 transition-colors">เมนูอาหาร</a>
+          <a href="#reviews" class="hover:text-ginger-600 transition-colors">รีวิวลูกค้า</a>
+          <a href="#contact" class="hover:text-ginger-600 transition-colors">ที่ตั้ง & เวลาเปิด</a>
+        </nav>
+
+        <!-- ปุ่มตะกร้าสินค้า และปุ่มเมนูมือถือ -->
+        <div class="flex items-center gap-2.5">
+          <button
+            id="openCartBtn"
+            onclick="toggleCart(true)"
+            class="relative inline-flex items-center gap-2 bg-soy-900 hover:bg-soy-800 text-cream-50 px-4 py-2.5 rounded-full text-sm font-medium shadow-md hover:shadow-lg transition-all active:scale-95"
+            aria-label="เปิดตะกร้าสั่งอาหาร"
+          >
+            <svg class="w-4 h-4 text-ginger-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/>
+              <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/>
+            </svg>
+            <span class="hidden sm:inline">ตะกร้า</span>
+            <span id="cartCountBadge" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 text-xs font-bold bg-ginger-500 text-white rounded-full">0</span>
+          </button>
+
+          <!-- ปุ่มเปิดเมนูบนมือถือ -->
+          <button
+            onclick="toggleMobileMenu()"
+            class="md:hidden p-2.5 rounded-xl bg-cream-100 text-soy-800 hover:bg-cream-200 transition-colors"
+            aria-label="เมนูหลัก"
+          >
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- เมนู Dropdown สำหรับมือถือ -->
+      <div id="mobileMenu" class="hidden md:hidden pb-4 pt-2 border-t border-cream-200 space-y-1">
+        <a href="#home" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-sm font-medium text-soy-800 hover:bg-cream-100">หน้าแรก</a>
+        <a href="#story" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-sm font-medium text-soy-800 hover:bg-cream-100">เคล็ดลับความอร่อย</a>
+        <a href="#menu" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-sm font-medium text-soy-800 hover:bg-cream-100">เมนูอาหาร</a>
+        <a href="#reviews" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-sm font-medium text-soy-800 hover:bg-cream-100">รีวิวลูกค้า</a>
+        <a href="#contact" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-sm font-medium text-soy-800 hover:bg-cream-100">ที่ตั้ง & เวลาเปิด</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== 2. ส่วนหัวหลัก (Hero Section) ==================== -->
+  <section id="home" class="relative overflow-hidden heritage-pattern pt-10 pb-16 lg:pt-16 lg:pb-24">
+    <!-- แสงฟุ้งตกแต่งพื้นหลัง -->
+    <div class="absolute -top-24 -right-24 w-96 h-96 bg-ginger-400/15 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute -bottom-24 -left-24 w-96 h-96 bg-jade-600/10 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="grid lg:grid-cols-12 gap-12 items-center">
+
+        <!-- ฝั่งซ้าย: ข้อความแนะนำและปุ่ม Call to Action -->
+        <div class="lg:col-span-6 space-y-6 text-center lg:text-left">
+          <!-- แบดจ์สถานะเปิดร้าน -->
+          <div class="inline-flex items-center gap-2.5 bg-white/90 border border-cream-200 px-4 py-1.5 rounded-full shadow-sm">
+            <span id="openStatusDot" class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+            <span id="openStatusText" class="text-xs sm:text-sm font-medium text-soy-800">เปิดให้บริการทุกวัน 07:00 – 15:30 น. (หรือจนกว่าของจะหมด)</span>
+          </div>
+
+          <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold text-soy-900 leading-[1.18] tracking-tight">
+            ไก่ตอนเนื้อนุ่มชุ่มฉ่ำ<br />
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-ginger-600 to-ginger-400">ข้าวมันหอมเม็ดเรียงสวย</span><br />
+            สูตรลับกว่า 45 ปี
+          </h1>
+
+          <p class="text-base sm:text-lg text-soy-700/90 max-w-xl mx-auto lg:mx-0 leading-relaxed">
+            คัดสรรไก่ตอนพันธุ์ดีต้มด้วยไฟอ่อนจนหนังตึงเนื้อนุ่ม เสิร์ฟคู่ข้าวหอมมะลิเก่าหุงด้วยน้ำซุปไก่และขิงแก่ ราดน้ำจิ้มเต้าเจี้ยวรสเด็ดทำสดใหม่ทุกเช้า พร้อมน้ำซุปฟักเคี่ยว 6 ชั่วโมง
+          </p>
+
+          <!-- ปุ่ม CTA -->
+          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3.5 pt-2">
+            <a href="#menu" class="inline-flex items-center gap-2 bg-ginger-500 hover:bg-ginger-600 text-white font-display font-semibold px-7 py-3.5 rounded-full shadow-warm hover:shadow-warm-lg transition-all active:scale-95">
+              <span>สั่งอาหารเลย</span>
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/>
+              </svg>
+            </a>
+            <button
+              onclick="openCustomizeModal(menuItems[0].id)"
+              class="inline-flex items-center gap-2 bg-white hover:bg-cream-100 text-soy-900 border border-cream-200 font-display font-medium px-6 py-3.5 rounded-full shadow-sm transition-all active:scale-95"
+            >
+              <span>สั่งจานซิกเนเจอร์ (60฿)</span>
+            </button>
+          </div>
+
+          <!-- ตัวเลขการันตีความอร่อย -->
+          <div class="grid grid-cols-3 gap-4 pt-6 border-t border-cream-200/90 max-w-lg mx-auto lg:mx-0">
+            <div>
+              <div class="font-display text-2xl sm:text-3xl font-bold text-jade-700">45+ ปี</div>
+              <div class="text-xs sm:text-sm text-soy-700/80">ตำนานสูตรไหหลำ</div>
+            </div>
+            <div>
+              <div class="font-display text-2xl sm:text-3xl font-bold text-ginger-600">4.9 ★</div>
+              <div class="text-xs sm:text-sm text-soy-700/80">รีวิวจาก 1,800+ ท่าน</div>
+            </div>
+            <div>
+              <div class="font-display text-2xl sm:text-3xl font-bold text-soy-900">100%</div>
+              <div class="text-xs sm:text-sm text-soy-700/80">ทำสดใหม่ทุกเช้า</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ฝั่งขวา: ภาพประกอบจานข้าวมันไก่ซิกเนเจอร์แบบ SVG งานคราฟต์ (โหลดไว 100% ไม่เสียภาพ) -->
+        <div class="lg:col-span-6 flex justify-center relative">
+          <div class="relative w-full max-w-[480px]">
+            <!-- การ์ดจานหลัก -->
+            <div class="relative bg-gradient-to-br from-cream-100 via-white to-cream-200/70 rounded-[2.5rem] p-6 sm:p-8 shadow-warm-lg border border-white float-slow">
+              <!-- ป้ายแนะนำมุมบน -->
+              <div class="absolute -top-4 -left-3 sm:-left-5 bg-jade-700 text-cream-50 px-4 py-2 rounded-2xl shadow-lg flex items-center gap-2 z-20">
+                <span class="text-amber-300 text-base">★</span>
+                <span class="font-display text-xs sm:text-sm font-semibold">เมนูขายดีอันดับ 1</span>
+              </div>
+
+              <!-- ภาพวาด SVG ข้าวมันไก่ต้ม + น้ำซุป + น้ำจิ้ม -->
+              <svg viewBox="0 0 420 340" class="w-full h-auto drop-shadow-md" role="img" aria-label="ภาพประกอบข้าวมันไก่ต้มโกหยกพร้อมน้ำจิ้มและซุปฟัก">
+                <defs>
+                  <radialGradient id="plateGrad" cx="50%" cy="45%" r="55%">
+                    <stop offset="0%" stop-color="#FFFFFF"/>
+                    <stop offset="82%" stop-color="#F7F3EB"/>
+                    <stop offset="100%" stop-color="#E3D9C8"/>
+                  </radialGradient>
+                  <linearGradient id="chickenSkin" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#FDE8C8"/>
+                    <stop offset="50%" stop-color="#F3C98B"/>
+                    <stop offset="100%" stop-color="#E0A554"/>
+                  </linearGradient>
+                  <linearGradient id="riceGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#FFFDF7"/>
+                    <stop offset="100%" stop-color="#F5E8CE"/>
+                  </linearGradient>
+                  <radialGradient id="soupGrad" cx="45%" cy="45%" r="55%">
+                    <stop offset="0%" stop-color="#F8E2A8"/>
+                    <stop offset="100%" stop-color="#E4BC66"/>
+                  </radialGradient>
+                </defs>
+
+                <!-- ไอร้อนลอยขึ้น -->
+                <g stroke="#D47E22" stroke-width="2.5" stroke-linecap="round" fill="none" opacity="0.45">
+                  <path class="steam-1" d="M160 68 C154 52, 168 42, 160 26"/>
+                  <path class="steam-2" d="M205 58 C199 42, 213 32, 205 16"/>
+                  <path class="steam-3" d="M332 95 C326 80, 339 70, 332 56"/>
+                </g>
+
+                <!-- ถ้วยน้ำซุปฟัก (มุมขวาบน) -->
+                <g transform="translate(275, 70)">
+                  <ellipse cx="62" cy="70" rx="56" ry="50" fill="#23160F" opacity="0.09"/>
+                  <circle cx="60" cy="60" r="54" fill="#2E6A58" stroke="#193D32" stroke-width="2"/>
+                  <circle cx="60" cy="60" r="46" fill="#FAF7F2"/>
+                  <circle cx="60" cy="60" r="42" fill="url(#soupGrad)"/>
+                  <!-- ชิ้นฟักเขียวต้มใส -->
+                  <rect x="34" y="42" width="22" height="16" rx="5" fill="#DDF0C8" opacity="0.9" transform="rotate(-14 45 50)"/>
+                  <rect x="64" y="56" width="20" height="15" rx="5" fill="#DDF0C8" opacity="0.88" transform="rotate(18 74 63)"/>
+                  <!-- ต้นหอมซอยและพริกไทย -->
+                  <circle cx="52" cy="72" r="3" fill="#2E6A58"/>
+                  <circle cx="66" cy="40" r="2.8" fill="#3B825D"/>
+                  <circle cx="77" cy="48" r="2.2" fill="#2E6A58"/>
+                  <circle cx="46" cy="62" r="2" fill="#4E946E"/>
+                  <circle cx="58" cy="56" r="1.4" fill="#6B4C35"/>
+                </g>
+
+                <!-- ถ้วยน้ำจิ้มเต้าเจี้ยว (มุมขวาล่าง) -->
+                <g transform="translate(292, 212)">
+                  <ellipse cx="44" cy="52" rx="40" ry="34" fill="#23160F" opacity="0.1"/>
+                  <circle cx="42" cy="42" r="38" fill="#FFFFFF" stroke="#E2D7C5" stroke-width="2"/>
+                  <circle cx="42" cy="42" r="31" fill="#8C4119"/>
+                  <circle cx="42" cy="42" r="27" fill="#A85222"/>
+                  <!-- พริกซอยแดง-เขียว & ขิงสับ -->
+                  <circle cx="32" cy="36" r="3.5" fill="#E63946"/>
+                  <circle cx="51" cy="45" r="3.2" fill="#E63946"/>
+                  <circle cx="43" cy="30" r="3" fill="#2A9D8F"/>
+                  <circle cx="35" cy="50" r="2.8" fill="#F4D35E"/>
+                  <circle cx="53" cy="35" r="2.5" fill="#F4D35E"/>
+                  <circle cx="43" cy="53" r="2.4" fill="#2A9D8F"/>
+                </g>
+
+                <!-- จานข้าวมันไก่หลัก (ด้านซ้าย-กลาง) -->
+                <g transform="translate(18, 65)">
+                  <!-- เงาจาน -->
+                  <ellipse cx="145" cy="148" rx="134" ry="118" fill="#23160F" opacity="0.11"/>
+                  <!-- ขอบจานกระเบื้องลายหยก -->
+                  <ellipse cx="142" cy="138" rx="132" ry="116" fill="url(#plateGrad)" stroke="#D9CEBC" stroke-width="2"/>
+                  <ellipse cx="142" cy="138" rx="117" ry="102" fill="none" stroke="#2E6A58" stroke-width="2.5" stroke-dasharray="10 6" opacity="0.5"/>
+
+                  <!-- แตงกวาหั่นแว่นสดกรอบ -->
+                  <g transform="translate(46, 155)">
+                    <ellipse cx="22" cy="24" rx="22" ry="16" fill="#2F7D4A"/>
+                    <ellipse cx="22" cy="24" rx="17" ry="12" fill="#C7E8B5"/>
+                    <ellipse cx="22" cy="24" rx="9" ry="6" fill="#E9F7DF"/>
+                  </g>
+                  <g transform="translate(76, 178)">
+                    <ellipse cx="22" cy="22" rx="22" ry="15" fill="#2F7D4A"/>
+                    <ellipse cx="22" cy="22" rx="17" ry="11" fill="#C7E8B5"/>
+                    <ellipse cx="22" cy="22" rx="9" ry="5.5" fill="#E9F7DF"/>
+                  </g>
+                  <g transform="translate(115, 190)">
+                    <ellipse cx="22" cy="20" rx="21" ry="14" fill="#2F7D4A"/>
+                    <ellipse cx="22" cy="20" rx="16" ry="10.5" fill="#C7E8B5"/>
+                    <ellipse cx="22" cy="20" rx="8" ry="5" fill="#E9F7DF"/>
+                  </g>
+
+                  <!-- ข้าวมันหอมมะลิพูนสวย -->
+                  <path d="M55 128 C55 72, 130 58, 178 88 C210 108, 212 152, 170 175 C120 198, 55 170, 55 128 Z" fill="url(#riceGrad)" stroke="#E9D8B8" stroke-width="1.5"/>
+                  <!-- เม็ดข้าวละเอียด -->
+                  <g fill="#E6D2AE" opacity="0.65">
+                    <ellipse cx="86" cy="112" rx="4" ry="2" transform="rotate(-20 86 112)"/>
+                    <ellipse cx="102" cy="100" rx="4" ry="2" transform="rotate(15 102 100)"/>
+                    <ellipse cx="78" cy="132" rx="4" ry="2" transform="rotate(30 78 132)"/>
+                    <ellipse cx="96" cy="144" rx="4" ry="2" transform="rotate(-10 96 144)"/>
+                    <ellipse cx="114" cy="122" rx="4" ry="2" transform="rotate(25 114 122)"/>
+                    <ellipse cx="90" cy="126" rx="4" ry="2" transform="rotate(-35 90 126)"/>
+                  </g>
+
+                  <!-- เลือดไก่นุ่มๆ 2 ชิ้น -->
+                  <rect x="195" y="162" width="28" height="22" rx="4" fill="#5D2225" transform="rotate(14 209 173)"/>
+                  <rect x="206" y="140" width="26" height="20" rx="4" fill="#6F292D" transform="rotate(-8 219 150)"/>
+
+                  <!-- ชิ้นเนื้อไก่ตอนสับเรียงสวยงามพร้อมหนังสีเหลืองทอง -->
+                  <g transform="translate(105, 86)">
+                    <!-- ชิ้นที่ 1 -->
+                    <rect x="8" y="4" width="84" height="21" rx="9" fill="#FFF8EE" stroke="#E5D5BC" stroke-width="1.5" transform="rotate(14 50 14)"/>
+                    <path d="M12 4 C34 -2, 68 2, 90 13" stroke="url(#chickenSkin)" stroke-width="7" stroke-linecap="round" fill="none"/>
+                    <!-- ชิ้นที่ 2 -->
+                    <rect x="14" y="25" width="90" height="22" rx="9" fill="#FFF9F0" stroke="#E5D5BC" stroke-width="1.5" transform="rotate(14 59 36)"/>
+                    <path d="M18 25 C44 19, 76 23, 102 35" stroke="url(#chickenSkin)" stroke-width="7" stroke-linecap="round" fill="none"/>
+                    <!-- ชิ้นที่ 3 -->
+                    <rect x="20" y="47" width="88" height="22" rx="9" fill="#FFF8EE" stroke="#E5D5BC" stroke-width="1.5" transform="rotate(14 64 58)"/>
+                    <path d="M24 47 C48 42, 80 46, 106 58" stroke="url(#chickenSkin)" stroke-width="7" stroke-linecap="round" fill="none"/>
+                    <!-- ชิ้นที่ 4 -->
+                    <rect x="24" y="69" width="82" height="21" rx="9" fill="#FFF7EB" stroke="#E5D5BC" stroke-width="1.5" transform="rotate(14 65 79)"/>
+                    <path d="M28 69 C50 64, 78 68, 102 79" stroke="url(#chickenSkin)" stroke-width="6.5" stroke-linecap="round" fill="none"/>
+                  </g>
+
+                  <!-- ยอดผักชีตกแต่งด้านบน -->
+                  <g transform="translate(148, 102)">
+                    <path d="M10 26 Q14 14 24 6" stroke="#2D7A4D" stroke-width="2" fill="none"/>
+                    <circle cx="24" cy="6" r="5.5" fill="#37965E"/>
+                    <circle cx="15" cy="11" r="5" fill="#2D7A4D"/>
+                    <circle cx="26" cy="16" r="4.5" fill="#44AC6E"/>
+                    <circle cx="8" cy="19" r="4.5" fill="#37965E"/>
+                  </g>
+                </g>
+              </svg>
+
+              <!-- ป้ายบอกรายละเอียดเครื่องเคียงด้านล่าง -->
+              <div class="grid grid-cols-3 gap-2 mt-2 text-center">
+                <div class="bg-cream-50/90 rounded-xl py-2 px-2 border border-cream-200">
+                  <div class="text-xs font-semibold text-soy-900">ไก่ตอนต้มนุ่ม</div>
+                  <div class="text-[11px] text-soy-700/75">ไม่ตบแบน ฉ่ำทุกคำ</div>
+                </div>
+                <div class="bg-cream-50/90 rounded-xl py-2 px-2 border border-cream-200">
+                  <div class="text-xs font-semibold text-soy-900">น้ำจิ้มเต้าเจี้ยว</div>
+                  <div class="text-[11px] text-soy-700/75">พริกขิงสดจัดจ้าน</div>
+                </div>
+                <div class="bg-cream-50/90 rounded-xl py-2 px-2 border border-cream-200">
+                  <div class="text-xs font-semibold text-soy-900">ซุปฟักเคี่ยวใส</div>
+                  <div class="text-[11px] text-soy-700/75">หอมหวานซดคล่องคอ</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- การ์ดโปรโมชันลอยมุมขวาล่าง -->
+            <div class="hidden sm:flex items-center gap-3 absolute -bottom-5 -right-4 bg-white px-4 py-3 rounded-2xl shadow-warm border border-cream-200">
+              <div class="w-10 h-10 rounded-xl bg-ginger-500/15 text-ginger-600 flex items-center justify-center font-bold text-lg">%</div>
+              <div>
+                <div class="text-xs text-soy-700/70">ใส่โค้ดส่วนลดออนไลน์</div>
+                <div class="font-display font-bold text-sm text-soy-900">KOYOK10 <span class="text-ginger-600">ลดทันที 10%</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. จุดเด่น 4 ประการ (Our Craft) ==================== -->
+  <section id="story" class="py-16 sm:py-20 bg-white border-y border-cream-200/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="inline-block text-xs font-display font-semibold uppercase tracking-widest text-ginger-600 bg-ginger-500/10 px-3.5 py-1 rounded-full mb-3">เคล็ดลับความอร่อย</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-soy-900">พิถีพิถันทุกขั้นตอน เหมือนทำให้คนในบ้านทาน</h2>
+        <p class="text-soy-700/80 mt-3 text-sm sm:text-base">ความอร่อยของข้าวมันไก่ไม่ได้อยู่ที่ไก่อย่างเดียว แต่อยู่ที่ความลงตัวของข้าว น้ำจิ้ม และน้ำซุป</p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- ข้อ 1 -->
+        <div class="bg-cream-50 rounded-3xl p-6 border border-cream-200/80 hover:shadow-warm transition-all group">
+          <div class="w-12 h-12 rounded-2xl bg-ginger-500/15 text-ginger-600 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z"/>
+            </svg>
+          </div>
+          <h3 class="font-display font-bold text-lg text-soy-900 mb-2">ไก่ตอนต้มไฟอ่อน</h3>
+          <p class="text-sm text-soy-700/80 leading-relaxed">คุมอุณหภูมิ 88°C แล้วน็อกน้ำเย็นจัด ทำให้หนังไก่เด้งกรุบ เนื้อในชุ่มฉ่ำ สับชิ้นหนาเต็มคำไม่ตบแบน</p>
+        </div>
+
+        <!-- ข้อ 2 -->
+        <div class="bg-cream-50 rounded-3xl p-6 border border-cream-200/80 hover:shadow-warm transition-all group">
+          <div class="w-12 h-12 rounded-2xl bg-jade-600/15 text-jade-700 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z"/>
+            </svg>
+          </div>
+          <h3 class="font-display font-bold text-lg text-soy-900 mb-2">ข้าวมันหอมมะลิเก่า</h3>
+          <p class="text-sm text-soy-700/80 leading-relaxed">ผัดข้าวสารหอมมะลิเก่ากับน้ำมันไก่เจียว กระเทียม และขิงแก่ ก่อนหุงด้วยน้ำซุปไก่แท้จนร่วนหอมไม่มันเลี่ยน</p>
+        </div>
+
+        <!-- ข้อ 3 -->
+        <div class="bg-cream-50 rounded-3xl p-6 border border-cream-200/80 hover:shadow-warm transition-all group">
+          <div class="w-12 h-12 rounded-2xl bg-red-500/12 text-red-700 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.362 5.214A8.252 8.252 0 0112 21 8.25 8.25 0 016.038 7.048 8.287 8.287 0 009 9.6a8.983 8.983 0 013.361-6.867 8.21 8.21 0 003 2.48z"/>
+            </svg>
+          </div>
+          <h3 class="font-display font-bold text-lg text-soy-900 mb-2">น้ำจิ้มเต้าเจี้ยวสูตรเด็ด</h3>
+          <p class="text-sm text-soy-700/80 leading-relaxed">ใช้เต้าเจี้ยวอย่างดีโม่ละเอียด ปรุงครบรสเค็มหวานเปรี้ยว เสิร์ฟพร้อมพริกขี้หนูสวนและขิงสับไม่อั้น</p>
+        </div>
+
+        <!-- ข้อ 4 -->
+        <div class="bg-cream-50 rounded-3xl p-6 border border-cream-200/80 hover:shadow-warm transition-all group">
+          <div class="w-12 h-12 rounded-2xl bg-amber-500/15 text-amber-700 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+          </div>
+          <h3 class="font-display font-bold text-lg text-soy-900 mb-2">ซุปฟักเคี่ยว 6 ชั่วโมง</h3>
+          <p class="text-sm text-soy-700/80 leading-relaxed">เคี่ยวโครงไก่ รากผักชี กระเทียมไทย และฟักเขียวสดจนน้ำซุปใสหวานธรรมชาติ ไม่พึ่งผงชูรส</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 4. เมนูอาหาร & ระบบสั่งออนไลน์ ==================== -->
+  <section id="menu" class="py-16 sm:py-24 bg-cream-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- หัวข้อและแถบค้นหา/กรอง -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div>
+          <span class="inline-block text-xs font-display font-semibold uppercase tracking-widest text-jade-700 bg-jade-50 px-3.5 py-1 rounded-full mb-3">เมนูความอร่อย</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-soy-900">เลือกสั่งเมนูโปรดของคุณ</h2>
+          <p class="text-soy-700/80 mt-2 text-sm sm:text-base">เลือกส่วนไก่ที่ชอบ ไม่เอาหนัง หรือเพิ่มเครื่องในได้ตามใจทุกจาน</p>
+        </div>
+
+        <!-- ช่องค้นหาเมนู -->
+        <div class="relative w-full md:w-72">
+          <input
+            id="menuSearchInput"
+            type="text"
+            placeholder="ค้นหาเมนู เช่น ไก่ทอด, ซุป..."
+            oninput="renderMenu()"
+            class="w-full pl-10 pr-4 py-2.5 bg-white border border-cream-200 rounded-full text-sm text-soy-900 placeholder:text-soy-700/45 focus:outline-none focus:ring-2 focus:ring-ginger-400 focus:border-transparent shadow-sm"
+          />
+          <svg class="w-4 h-4 text-soy-700/50 absolute left-3.5 top-1/2 -translate-y-1/2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- แถบหมวดหมู่เมนู (Category Tabs) -->
+      <div id="categoryTabs" class="flex items-center gap-2.5 overflow-x-auto no-scrollbar pb-4 mb-6">
+        <!-- ปุ่มหมวดหมู่จะถูกสร้างผ่าน JS -->
+      </div>
+
+      <!-- ตารางแสดงรายการเมนู (Menu Grid) -->
+      <div id="menuGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- การ์ดเมนูจะถูกสร้างผ่าน JS -->
+      </div>
+
+      <!-- ข้อความเมื่อค้นหาไม่พบ -->
+      <div id="emptyMenuState" class="hidden text-center py-14 bg-white rounded-3xl border border-cream-200">
+        <div class="text-4xl mb-3">🍗</div>
+        <h3 class="font-display font-bold text-lg text-soy-900">ไม่พบเมนูที่ค้นหา</h3>
+        <p class="text-sm text-soy-700/75 mt-1">ลองพิมพ์คำอื่น หรือกดดูเมนูทั้งหมด</p>
+        <button onclick="resetMenuFilters()" class="mt-4 px-5 py-2 rounded-full bg-soy-900 text-cream-50 text-sm font-medium hover:bg-soy-800 transition-colors">
+          ดูเมนูทั้งหมด
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 5. รีวิวจากลูกค้าจริง ==================== -->
+  <section id="reviews" class="py-16 sm:py-20 bg-soy-900 text-cream-50 relative overflow-hidden">
+    <div class="absolute top-0 right-0 w-80 h-80 bg-ginger-500/10 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+        <div>
+          <span class="inline-block text-xs font-display font-semibold uppercase tracking-widest text-ginger-400 bg-ginger-400/15 px-3.5 py-1 rounded-full mb-3">เสียงตอบรับจากลูกค้า</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-white">ลูกค้าประจำการันตีความอร่อย</h2>
+        </div>
+        <div class="flex items-center gap-2 text-amber-400 text-sm font-medium bg-white/5 px-4 py-2 rounded-full border border-white/10 w-fit">
+          <span>★★★★★</span>
+          <span class="text-cream-100">4.9 / 5.0 จาก 1,840 รีวิว</span>
+        </div>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <!-- รีวิว 1 -->
+        <div class="bg-white/5 border border-white/10 rounded-3xl p-6 backdrop-blur-sm flex flex-col justify-between">
+          <div>
+            <div class="text-amber-400 text-sm mb-3">★★★★★</div>
+            <p class="text-cream-100/90 text-sm sm:text-base leading-relaxed">
+              “กินมาตั้งแต่สมัยเรียนจนตอนนี้ทำงานแล้ว รสชาติเหมือนเดิมเป๊ะ! ไก่เนื้อน่องนุ่มมากไม่ตบแบน ข้าวหอมเรียงเม็ด น้ำจิ้มเต้าเจี้ยวคือเดอะเบสท์ ต้องเติมพริกขิงตลอด”
+            </p>
+          </div>
+          <div class="flex items-center gap-3 mt-6 pt-4 border-t border-white/10">
+            <div class="w-10 h-10 rounded-full bg-ginger-500/25 text-ginger-400 font-display font-bold flex items-center justify-center">ภ</div>
+            <div>
+              <div class="font-display font-semibold text-sm text-white">คุณภาณุวัฒน์ ส.</div>
+              <div class="text-xs text-cream-200/60">ลูกค้าประจำ • สั่งข้าวมันไก่ต้มเนื้อน่อง</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- รีวิว 2 -->
+        <div class="bg-white/5 border border-white/10 rounded-3xl p-6 backdrop-blur-sm flex flex-col justify-between">
+          <div>
+            <div class="text-amber-400 text-sm mb-3">★★★★★</div>
+            <p class="text-cream-100/90 text-sm sm:text-base leading-relaxed">
+              “ชอบเมนูข้าวมันไก่ผสมมากครับ ไก่ทอดกรอบนอกนุ่มในไม่อมน้ำมัน กินคู่ไก่ต้มฉ่ำๆ กับน้ำซุปฟักมะนาวดองคือฟินสุดๆ สั่งผ่านเว็บแล้วไปรับที่ร้านสะดวกมากไม่ต้องรอคิว”
+            </p>
+          </div>
+          <div class="flex items-center gap-3 mt-6 pt-4 border-t border-white/10">
+            <div class="w-10 h-10 rounded-full bg-jade-600/40 text-emerald-300 font-display font-bold flex items-center justify-center">น</div>
+            <div>
+              <div class="font-display font-semibold text-sm text-white">คุณณัฐธิดา ว.</div>
+              <div class="text-xs text-cream-200/60">สั่งออนไลน์ • ข้าวมันไก่ผสม + ซุปมะนาวดอง</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- รีวิว 3 -->
+        <div class="bg-white/5 border border-white/10 rounded-3xl p-6 backdrop-blur-sm flex flex-col justify-between">
+          <div>
+            <div class="text-amber-400 text-sm mb-3">★★★★★</div>
+            <p class="text-cream-100/90 text-sm sm:text-base leading-relaxed">
+              “สั่งไก่ตอนสับจานใหญ่พร้อมเครื่องในไปทานทั้งครอบครัวที่บ้าน ให้เยอะคุ้มราคา ตับไก่ต้มมานุ่มละลายไม่ขมเลย ชาดำเย็นโบราณก็หอมเข้มข้นมาก แนะนำเลยครับ”
+            </p>
+          </div>
+          <div class="flex items-center gap-3 mt-6 pt-4 border-t border-white/10">
+            <div class="w-10 h-10 rounded-full bg-amber-500/25 text-amber-300 font-display font-bold flex items-center justify-center">ก</div>
+            <div>
+              <div class="font-display font-semibold text-sm text-white">คุณกิตติพงษ์ จ.</div>
+              <div class="text-xs text-cream-200/60">ลูกค้าครอบครัว • ชุดไก่ตอนสับจานใหญ่</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 6. ที่ตั้ง เวลาเปิด-ปิด และติดต่อร้าน ==================== -->
+  <section id="contact" class="py-16 sm:py-20 bg-cream-100/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-8 items-stretch">
+        <!-- ข้อมูลร้าน -->
+        <div class="lg:col-span-5 bg-white rounded-3xl p-7 sm:p-8 shadow-warm border border-cream-200 flex flex-col justify-between">
+          <div>
+            <span class="inline-block text-xs font-display font-semibold uppercase tracking-widest text-ginger-600 bg-ginger-500/10 px-3.5 py-1 rounded-full mb-3">แวะมาทานที่ร้าน</span>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-soy-900">ที่ตั้ง & ช่องทางติดต่อ</h2>
+            <p class="text-sm text-soy-700/80 mt-2">ยินดีต้อนรับทุกท่าน มีที่จอดรถสะดวกสบายหน้าร้าน และรับจัดทำข้าวกล่องสำหรับงานประชุมหรือทำบุญ</p>
+
+            <div class="space-y-5 mt-7">
+              <div class="flex items-start gap-3.5">
+                <div class="w-10 h-10 rounded-xl bg-cream-100 text-ginger-600 flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/>
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/>
+                  </svg>
+                </div>
+                <div>
+                  <div class="font-display font-semibold text-sm text-soy-900">ที่ตั้งร้าน</div>
+                  <div class="text-sm text-soy-700/80 mt-0.5">88/9 ถนนเจริญเมือง ตำบลในเวียง อำเภอเมือง (เยื้องตลาดเช้า 100 เมตร)</div>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-3.5">
+                <div class="w-10 h-10 rounded-xl bg-cream-100 text-jade-700 flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                  </svg>
+                </div>
+                <div>
+                  <div class="font-display font-semibold text-sm text-soy-900">เวลาเปิดให้บริการ</div>
+                  <div class="text-sm text-soy-700/80 mt-0.5">เปิดทุกวัน 07:00 – 15:30 น. (หยุดทุกวันพุธสัปดาห์ที่ 3 ของเดือน)</div>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-3.5">
+                <div class="w-10 h-10 rounded-xl bg-cream-100 text-soy-800 flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/>
+                  </svg>
+                </div>
+                <div>
+                  <div class="font-display font-semibold text-sm text-soy-900">โทรศัพท์ / สั่งข้าวกล่องล่วงหน้า</div>
+                  <div class="flex items-center gap-2 mt-0.5">
+                    <span class="text-sm font-semibold text-ginger-600">081-234-5678</span>
+                    <button
+                      onclick="copyText('081-234-5678', 'คัดลอกเบอร์โทรศัพท์แล้ว')"
+                      class="text-xs bg-cream-100 hover:bg-cream-200 text-soy-800 px-2.5 py-0.5 rounded-full transition-colors"
+                    >
+                      คัดลอก
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-7 pt-5 border-t border-cream-200 flex flex-wrap gap-2.5">
+            <button onclick="copyText('@koyokchickenrice', 'คัดลอก LINE ID: @koyokchickenrice แล้ว')" class="flex-1 inline-flex items-center justify-center gap-2 bg-[#06C755] hover:bg-[#05b34c] text-white font-display font-medium text-sm py-2.5 px-4 rounded-xl transition-colors">
+              <span>LINE: @koyokchickenrice</span>
+            </button>
+            <a href="#menu" class="inline-flex items-center justify-center gap-1.5 bg-soy-900 hover:bg-soy-800 text-cream-50 font-display font-medium text-sm py-2.5 px-5 rounded-xl transition-colors">
+              <span>สั่งออนไลน์</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- แผนที่ภาพประกอบสไตล์มินิมอล -->
+        <div class="lg:col-span-7 bg-white rounded-3xl p-4 sm:p-5 shadow-warm border border-cream-200 flex flex-col">
+          <div class="relative flex-1 min-h-[300px] rounded-2xl overflow-hidden bg-[#EFECE3] border border-cream-200">
+            <!-- แผนที่จำลอง SVG ดูสะอาดตาและไม่ขึ้น error โหลดแผนที่ -->
+            <svg viewBox="0 0 600 360" class="w-full h-full object-cover" preserveAspectRatio="xMidYMid slice">
+              <!-- พื้นหลังบล็อกเมือง -->
+              <rect width="600" height="360" fill="#F2ECE1"/>
+              <!-- แม่น้ำ/คลอง -->
+              <path d="M-20 290 Q160 250 320 295 T620 260 L620 380 L-20 380 Z" fill="#D4E8E2"/>
+              <!-- สวนสาธารณะ -->
+              <rect x="40" y="35" width="130" height="85" rx="16" fill="#DCEBD3"/>
+              <rect x="430" y="45" width="130" height="90" rx="16" fill="#DCEBD3"/>
+              <!-- ถนนสายรอง -->
+              <path d="M195 0 L195 360" stroke="#FFFFFF" stroke-width="14"/>
+              <path d="M405 0 L405 360" stroke="#FFFFFF" stroke-width="12"/>
+              <path d="M0 100 L600 100" stroke="#FFFFFF" stroke-width="12"/>
+              <!-- ถนนสายหลัก (ถนนเจริญเมือง) -->
+              <path d="M0 190 Q300 170 600 205" stroke="#FFFFFF" stroke-width="24"/>
+              <path d="M0 190 Q300 170 600 205" stroke="#F4D399" stroke-width="3" stroke-dasharray="10 8" fill="none"/>
+
+              <!-- จุดสำคัญใกล้เคียง -->
+              <g font-family="Prompt, sans-serif" font-size="12" fill="#6E5A4B" font-weight="500">
+                <text x="64" y="82">สวนสาธารณะเมือง</text>
+                <text x="454" y="95">ตลาดเช้า 100 ม.</text>
+                <text x="55" y="195" fill="#8C6239">ถนนเจริญเมือง</text>
+              </g>
+
+              <!-- หมุดตำแหน่งร้านข้าวมันไก่โกหยก -->
+              <g transform="translate(300, 152)">
+                <circle cx="0" cy="24" r="24" fill="#D47E22" opacity="0.22"/>
+                <circle cx="0" cy="24" r="10" fill="#D47E22"/>
+                <!-- Pin Icon -->
+                <path d="M0 -30 C-18 -30 -30 -17 -30 0 C-30 22 0 42 0 42 C0 42 30 22 30 0 C30 -17 18 -30 0 -30 Z" fill="#2E6A58" stroke="#FFFFFF" stroke-width="3"/>
+                <circle cx="0" cy="-2" r="10" fill="#FFFFFF"/>
+                <circle cx="0" cy="-2" r="5" fill="#D47E22"/>
+              </g>
+            </svg>
+
+            <!-- ป้ายชื่อร้านบนแผนที่ -->
+            <div class="absolute bottom-4 left-4 right-4 sm:right-auto bg-white/95 backdrop-blur-md px-4 py-3 rounded-2xl shadow-lg border border-cream-200 flex items-center justify-between gap-4">
+              <div>
+                <div class="font-display font-bold text-sm text-soy-900">ร้านข้าวมันไก่โกหยก (สาขาต้นตำรับ)</div>
+                <div class="text-xs text-soy-700/75">จอดรถหน้าร้านได้ 12 คัน • รองรับรถเข็น</div>
+              </div>
+              <button
+                onclick="copyText('88/9 ถนนเจริญเมือง ตำบลในเวียง อำเภอเมือง', 'คัดลอกที่อยู่ร้านสำหรับเปิดแผนที่แล้ว')"
+                class="shrink-0 bg-jade-700 hover:bg-jade-800 text-white text-xs font-display font-medium px-3.5 py-2 rounded-xl transition-colors"
+              >
+                คัดลอกพิกัด
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 7. ส่วนท้ายเว็บไซต์ (Footer) ==================== -->
+  <footer class="bg-soy-900 text-cream-200/80 py-10 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm">
+      <div class="flex items-center gap-2.5">
+        <span class="w-8 h-8 rounded-lg bg-jade-700 text-white flex items-center justify-center font-display font-bold">ก</span>
+        <div>
+          <span class="font-display font-semibold text-white">ข้าวมันไก่โกหยก</span>
+          <span class="text-cream-200/50 ml-2">สูตรไหหลำต้นตำรับ ตั้งแต่ พ.ศ. 2521</span>
+        </div>
+      </div>
+      <div class="text-xs text-cream-200/60">
+        © 2026 Ko Yok Original Hainanese Chicken Rice. สงวนลิขสิทธิ์
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== 8. ปุ่มตะกร้าลอยบนมือถือ (Mobile Floating Bar) ==================== -->
+  <div id="mobileCartBar" class="fixed bottom-4 left-4 right-4 z-30 md:hidden hidden">
+    <button
+      onclick="toggleCart(true)"
+      class="w-full bg-soy-900 text-cream-50 px-5 py-3.5 rounded-2xl shadow-warm-lg flex items-center justify-between border border-white/10 active:scale-[0.98] transition-transform"
+    >
+      <div class="flex items-center gap-3">
+        <span id="mobileCartCount" class="bg-ginger-500 text-white font-display font-bold text-xs w-6 h-6 rounded-full flex items-center justify-center">0</span>
+        <span class="font-display font-medium text-sm">ดูตะกร้าสินค้าของคุณ</span>
+      </div>
+      <span id="mobileCartTotal" class="font-display font-bold text-ginger-400">฿0</span>
+    </button>
+  </div>
+
+  <!-- ==================== 9. Modal ปรับแต่งจานอาหาร (Customize Dish Modal) ==================== -->
+  <div id="customizeModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-soy-900/60 backdrop-blur-sm">
+    <div class="bg-white w-full max-w-lg rounded-3xl shadow-2xl overflow-hidden max-h-[90vh] flex flex-col animate-[fadeIn_0.2s_ease-out]">
+      <!-- ส่วนหัว Modal -->
+      <div class="px-6 py-4 bg-cream-50 border-b border-cream-200 flex items-center justify-between">
+        <div>
+          <h3 id="modalDishName" class="font-display font-bold text-lg text-soy-900">ชื่อเมนู</h3>
+          <p id="modalDishBasePrice" class="text-xs text-ginger-600 font-medium">เริ่มต้น ฿60</p>
+        </div>
+        <button onclick="closeCustomizeModal()" class="p-2 rounded-full hover:bg-cream-200/70 text-soy-700 transition-colors" aria-label="ปิดหน้าต่าง">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- เนื้อหาตัวเลือกปรับแต่ง -->
+      <div class="p-6 overflow-y-auto space-y-5 flex-1">
+        <!-- 1. เลือกขนาด -->
+        <div>
+          <div class="flex items-center justify-between mb-2.5">
+            <span class="font-display font-semibold text-sm text-soy-900">เลือกขนาด</span>
+            <span class="text-xs text-ginger-600 bg-ginger-500/10 px-2 py-0.5 rounded-full">เลือก 1 อย่าง</span>
+          </div>
+          <div id="sizeOptions" class="grid grid-cols-3 gap-2.5">
+            <!-- สร้างด้วย JS -->
+          </div>
+        </div>
+
+        <!-- 2. เลือกส่วนไก่ (เฉพาะเมนูที่มีไก่ต้ม) -->
+        <div id="chickenPartSection">
+          <div class="flex items-center justify-between mb-2.5">
+            <span class="font-display font-semibold text-sm text-soy-900">เลือกส่วนเนื้อไก่</span>
+            <span class="text-xs text-soy-700/60">ฟรี</span>
+          </div>
+          <div id="partOptions" class="grid grid-cols-2 gap-2.5">
+            <!-- สร้างด้วย JS -->
+          </div>
+        </div>
+
+        <!-- 3. หนังไก่และเครื่องในเพิ่มเติม -->
+        <div id="addonSection">
+          <div class="flex items-center justify-between mb-2.5">
+            <span class="font-display font-semibold text-sm text-soy-900">ความชอบ & ท็อปปิ้งเพิ่ม</span>
+            <span class="text-xs text-soy-700/60">เลือกได้หลายอย่าง</span>
+          </div>
+          <div id="addonOptions" class="space-y-2">
+            <!-- สร้างด้วย JS -->
+          </div>
+        </div>
+
+        <!-- 4. หมายเหตุเพิ่มเติม -->
+        <div>
+          <label for="dishNoteInput" class="block font-display font-semibold text-sm text-soy-900 mb-2">หมายเหตุถึงพ่อครัว (ไม่บังคับ)</label>
+          <input
+            id="dishNoteInput"
+            type="text"
+            placeholder="เช่น ไม่ใส่ผักชี, แยกน้ำจิ้ม, ขอพริกขิงเยอะๆ"
+            class="w-full px-4 py-2.5 rounded-xl border border-cream-200 text-sm focus:outline-none focus:ring-2 focus:ring-ginger-400"
+          />
+        </div>
+      </div>
+
+      <!-- ส่วนท้าย Modal: จำนวน + ปุ่มเพิ่มลงตะกร้า -->
+      <div class="px-6 py-4 bg-cream-50 border-t border-cream-200 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3 bg-white border border-cream-200 rounded-full px-2 py-1">
+          <button onclick="changeModalQty(-1)" class="w-8 h-8 rounded-full hover:bg-cream-100 font-bold text-soy-900 flex items-center justify-center">−</button>
+          <span id="modalQty" class="font-display font-bold text-sm min-w-[20px] text-center">1</span>
+          <button onclick="changeModalQty(1)" class="w-8 h-8 rounded-full hover:bg-cream-100 font-bold text-soy-900 flex items-center justify-center">+</button>
+        </div>
+
+        <button
+          onclick="confirmAddCustomizedItem()"
+          class="flex-1 bg-ginger-500 hover:bg-ginger-600 text-white font-display font-semibold py-3 px-5 rounded-full shadow-md transition-all active:scale-95 flex items-center justify-between"
+        >
+          <span>เพิ่มลงตะกร้า</span>
+          <span id="modalTotalBtnPrice">฿60</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 10. ลิ้นชักตะกร้าสินค้า (Slide-Over Cart Drawer) ==================== -->
+  <div id="cartOverlay" class="fixed inset-0 z-50 hidden">
+    <!-- ฉากหลังสีเข้ม -->
+    <div onclick="toggleCart(false)" class="absolute inset-0 bg-soy-900/55 backdrop-blur-xs"></div>
+
+    <!-- ตัวลิ้นชักด้านขวา -->
+    <aside class="absolute right-0 top-0 h-full w-full max-w-md bg-white shadow-2xl flex flex-col">
+      <!-- หัวลิ้นชัก -->
+      <div class="px-6 py-5 bg-cream-50 border-b border-cream-200 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <h3 class="font-display font-bold text-lg text-soy-900">รายการสั่งอาหาร</h3>
+          <span id="drawerItemCount" class="text-xs font-semibold bg-ginger-500/15 text-ginger-600 px-2.5 py-0.5 rounded-full">0 รายการ</span>
+        </div>
+        <button onclick="toggleCart(false)" class="p-2 rounded-full hover:bg-cream-200 text-soy-700 transition-colors" aria-label="ปิดตะกร้า">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- รูปแบบการรับอาหาร -->
+      <div class="px-6 pt-4 pb-3 border-b border-cream-100">
+        <div class="grid grid-cols-2 gap-2 bg-cream-100 p-1 rounded-xl">
+          <button
+            id="btnPickup"
+            onclick="setFulfillment('pickup')"
+            class="py-2 text-xs font-display font-semibold rounded-lg bg-white text-soy-900 shadow-xs transition-all"
+          >
+            รับเองที่ร้าน (ฟรี)
+          </button>
+          <button
+            id="btnDelivery"
+            onclick="setFulfillment('delivery')"
+            class="py-2 text-xs font-display font-semibold rounded-lg text-soy-700 hover:text-soy-900 transition-all"
+          >
+            เดลิเวอรี (+฿20)
+          </button>
+        </div>
+      </div>
+
+      <!-- รายการอาหารในตะกร้า -->
+      <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-6 space-y-4">
+        <!-- แสดงผลด้วย JS -->
+      </div>
+
+      <!-- ส่วนสรุปราคาและปุ่มชำระเงิน -->
+      <div id="cartFooter" class="p-6 bg-cream-50 border-t border-cream-200 space-y-4">
+        <!-- โค้ดส่วนลด -->
+        <div class="flex gap-2">
+          <input
+            id="promoInput"
+            type="text"
+            placeholder="โค้ดส่วนลด (ลองพิมพ์ KOYOK10)"
+            class="flex-1 px-3.5 py-2 bg-white border border-cream-200 rounded-xl text-xs uppercase focus:outline-none focus:ring-2 focus:ring-ginger-400"
+          />
+          <button
+            onclick="applyPromoCode()"
+            class="px-4 py-2 bg-soy-900 hover:bg-soy-800 text-cream-50 text-xs font-display font-medium rounded-xl transition-colors"
+          >
+            ใช้โค้ด
+          </button>
+        </div>
+
+        <!-- รายละเอียดยอดเงิน -->
+        <div class="space-y-1.5 text-sm">
+          <div class="flex justify-between text-soy-700/80">
+            <span>ค่าอาหารรวม</span>
+            <span id="cartSubtotal">฿0</span>
+          </div>
+          <div id="discountRow" class="hidden flex justify-between text-emerald-700 font-medium">
+            <span>ส่วนลด (KOYOK10 -10%)</span>
+            <span id="cartDiscount">-฿0</span>
+          </div>
+          <div id="deliveryFeeRow" class="hidden flex justify-between text-soy-700/80">
+            <span>ค่าจัดส่ง (ภายใน 5 กม.)</span>
+            <span>฿20</span>
+          </div>
+          <div class="flex justify-between font-display font-bold text-lg text-soy-900 pt-2 border-t border-cream-200">
+            <span>ยอดสุทธิ</span>
+            <span id="cartGrandTotal" class="text-ginger-600">฿0</span>
+          </div>
+        </div>
+
+        <!-- ชื่อและเบอร์ลูกค้าสำหรับส่งออเดอร์ -->
+        <div class="grid grid-cols-2 gap-2.5">
+          <input id="customerName" type="text" placeholder="ชื่อผู้สั่ง *" class="px-3 py-2 bg-white border border-cream-200 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-ginger-400"/>
+          <input id="customerPhone" type="tel" placeholder="เบอร์โทร *" class="px-3 py-2 bg-white border border-cream-200 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-ginger-400"/>
+        </div>
+
+        <button
+          onclick="submitOrder()"
+          class="w-full bg-jade-700 hover:bg-jade-800 text-white font-display font-semibold py-3.5 rounded-2xl shadow-md transition-all active:scale-[0.98]"
+        >
+          ยืนยันคำสั่งซื้อ
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- ==================== 11. Modal ใบเสร็จและบัตรคิวหลังสั่งสำเร็จ ==================== -->
+  <div id="receiptModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-soy-900/65 backdrop-blur-sm">
+    <div class="bg-white w-full max-w-md rounded-3xl p-6 sm:p-7 shadow-2xl text-center space-y-4">
+      <div class="w-16 h-16 mx-auto rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center">
+        <svg class="w-9 h-9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/>
+        </svg>
+      </div>
+
+      <div>
+        <h3 class="font-display font-bold text-2xl text-soy-900">ได้รับออเดอร์แล้วครับ!</h3>
+        <p class="text-sm text-soy-700/80 mt-1">พ่อครัวกำลังสับไก่ร้อนๆ เตรียมให้คุณเลยครับ</p>
+      </div>
+
+      <div class="bg-cream-50 border border-dashed border-ginger-400/70 rounded-2xl p-4 space-y-2">
+        <div class="text-xs text-soy-700/70 uppercase tracking-wider">หมายเลขคิวของคุณ</div>
+        <div id="receiptQueueNo" class="font-display font-extrabold text-4xl text-ginger-600 tracking-wider">#A-018</div>
+        <div id="receiptMeta" class="text-xs text-soy-700/80 pt-1">รับเองที่ร้าน • ประมาณ 10-15 นาที</div>
+      </div>
+
+      <div id="receiptSummaryList" class="text-left text-xs bg-cream-50/70 rounded-xl p-3.5 max-h-36 overflow-y-auto space-y-1.5 text-soy-800 border border-cream-200">
+        <!-- แสดงสรุปรายการ -->
+      </div>
+
+      <div class="flex items-center justify-between font-display font-bold text-base px-1">
+        <span>ยอดชำระทั้งหมด</span>
+        <span id="receiptTotal" class="text-jade-700">฿0</span>
+      </div>
+
+      <button
+        onclick="closeReceiptModal()"
+        class="w-full bg-soy-900 hover:bg-soy-800 text-cream-50 font-display font-semibold py-3 rounded-2xl transition-colors"
+      >
+        กลับหน้าหลัก
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== 12. แถบแจ้งเตือน (Toast Notification) ==================== -->
+  <div id="toastContainer" class="fixed top-20 right-4 z-[60] space-y-2 pointer-events-none"></div>
+
+  <!-- ==================== JavaScript ควบคุมการทำงานทั้งหมด ==================== -->
+  <script>
+    /**
+     * ข้อมูลหมวดหมู่เมนูอาหาร
+     */
+    const categories = [
+      { id: 'all', label: 'ทั้งหมด' },
+      { id: 'rice', label: 'ข้าวมันไก่จานเดี่ยว' },
+      { id: 'chopped', label: 'ไก่สับจานกลาง/กับข้าว' },
+      { id: 'soup', label: 'น้ำซุป & เครื่องเคียง' },
+      { id: 'drink', label: 'เครื่องดื่มโบราณ' }
+    ];
+
+    /**
+     * ข้อมูลรายการอาหารทั้งหมดของร้านข้าวมันไก่โกหยก
+     * รองรับ customizable เพื่อเปิด Modal เลือกส่วนไก่/ขนาด หรือเพิ่มลงตะกร้าทันที
+     */
+    const menuItems = [
+      {
+        id: 'boiled-rice',
+        name: 'ข้าวมันไก่ต้มสูตรไหหลำ',
+        category: 'rice',
+        price: 60,
+        badge: 'ขายดีอันดับ 1',
+        badgeColor: 'bg-jade-700 text-white',
+        desc: 'ไก่ตอนต้มเนื้อนุ่มชุ่มฉ่ำ หนังตึงเด้ง เสิร์ฟคู่ข้าวมันหอมมะลิ น้ำจิ้มเต้าเจี้ยว และน้ำซุปฟัก',
+        customizable: true,
+        hasParts: true,
+        artType: 'boiled'
+      },
+      {
+        id: 'fried-rice',
+        name: 'ข้าวมันไก่ทอดกรอบ',
+        category: 'rice',
+        price: 65,
+        badge: 'กรอบไม่อมน้ำมัน',
+        badgeColor: 'bg-ginger-500 text-white',
+        desc: 'สะโพกไก่หมักเครื่องเทศชุบเกล็ดขนมปังทอดสีทอง กรอบนอกฉ่ำใน เสิร์ฟพร้อมน้ำจิ้มไก่รสเด็ด',
+        customizable: true,
+        hasParts: false,
+        artType: 'fried'
+      },
+      {
+        id: 'mixed-rice',
+        name: 'ข้าวมันไก่ผสม (ต้ม + ทอด)',
+        category: 'rice',
+        price: 75,
+        badge: 'แนะนำต้องลอง',
+        badgeColor: 'bg-soy-900 text-cream-50',
+        desc: 'อิ่มคุ้มสองสไตล์ในจานเดียว ทั้งไก่ตอนต้มเนื้อนุ่มและไก่ทอดกรอบหอมกรุ่น พร้อมน้ำจิ้ม 2 แบบ',
+        customizable: true,
+        hasParts: true,
+        artType: 'mixed'
+      },
+      {
+        id: 'spicy-rice',
+        name: 'ข้าวมันไก่แซ่บ (ยำไก่ทอด)',
+        category: 'rice',
+        price: 70,
+        badge: 'รสจัดจ้าน',
+        badgeColor: 'bg-red-600 text-white',
+        desc: 'ไก่ทอดกรอบคลุกเคล้าน้ำยำข้าวคั่วพริกป่น มะนาวแท้ หอมแดง และผักชีฝรั่ง รสแซ่บตัดมันลงตัว',
+        customizable: true,
+        hasParts: false,
+        artType: 'spicy'
+      },
+      {
+        id: 'chopped-medium',
+        name: 'ไก่ตอนสับจานกลาง + เครื่องใน',
+        category: 'chopped',
+        price: 160,
+        badge: 'ทานได้ 2-3 ท่าน',
+        badgeColor: 'bg-jade-700 text-white',
+        desc: 'ไก่ตอนต้มสับชิ้นหนาราดน้ำซีอิ๊วฮ่องกงสูตรหอมอ่อนๆ พร้อมตับ กึ๋น และเลือดไก่ต้มนุ่ม',
+        customizable: true,
+        hasParts: true,
+        artType: 'chopped'
+      },
+      {
+        id: 'chopped-half',
+        name: 'ไก่ตอนสับครึ่งตัว (ชุดครอบครัว)',
+        category: 'chopped',
+        price: 320,
+        badge: 'คุ้มค่าที่สุด',
+        badgeColor: 'bg-ginger-600 text-white',
+        desc: 'ไก่ตอนคัดพิเศษครึ่งตัวเน้นๆ พร้อมน้ำจิ้มเต้าเจี้ยวขวดเล็กและน้ำซุปฟักถุงใหญ่',
+        customizable: true,
+        hasParts: false,
+        artType: 'chopped'
+      },
+      {
+        id: 'lime-soup',
+        name: 'ซุปโครงไก่ฟักมะนาวดอง',
+        category: 'soup',
+        price: 45,
+        badge: 'ซดคล่องคอ',
+        badgeColor: 'bg-amber-600 text-white',
+        desc: 'น้ำซุปเคี่ยวไฟอ่อน 6 ชม. ใส่มะนาวดองอย่างดีและฟักเขียวนุ่มละลาย หอมเปรี้ยวกลมกล่อม',
+        customizable: false,
+        artType: 'soup'
+      },
+      {
+        id: 'extra-rice',
+        name: 'ข้าวมันเปล่า (หอมมะลิเก่า)',
+        category: 'soup',
+        price: 20,
+        badge: '',
+        badgeColor: '',
+        desc: 'ข้าวมันหุงเม็ดร่วนสวย หอมกลิ่นขิงแก่และกระเทียมเจียว ทานคู่ไก่สับเข้ากันดีเยี่ยม',
+        customizable: false,
+        artType: 'rice'
+      },
+      {
+        id: 'black-tea',
+        name: 'ชาดำเย็น / โอเลี้ยงสูตรโบราณ',
+        category: 'drink',
+        price: 25,
+        badge: 'ชงสดแก้วต่อแก้ว',
+        badgeColor: 'bg-soy-800 text-white',
+        desc: 'ใบชาซีลอนคั่วเข้มข้น หอมหวานเย็นชื่นใจ ตัดความมันของข้าวมันไก่ได้ลงตัว',
+        customizable: false,
+        artType: 'drink'
+      }
+    ];
+
+    /**
+     * ตัวเลือกปรับแต่งภายใน Modal
+     */
+    const sizeChoices = [
+      { id: 'regular', label: 'ธรรมดา', addPrice: 0 },
+      { id: 'special', label: 'พิเศษ', addPrice: 15 },
+      { id: 'jumbo', label: 'จัมโบ้', addPrice: 30 }
+    ];
+
+    const partChoices = [
+      { id: 'mixed', label: 'รวมทุกส่วน (แนะนำ)' },
+      { id: 'thigh', label: 'เนื้อสะโพก / น่อง' },
+      { id: 'breast', label: 'เนื้ออกล้วน' },
+      { id: 'tender', label: 'เนื้อน่องติดหนังฉ่ำๆ' }
+    ];
+
+    const addonChoices = [
+      { id: 'no-skin', label: 'ไม่เอาหนังไก่', addPrice: 0 },
+      { id: 'extra-blood', label: 'เพิ่มเลือดไก่นุ่ม', addPrice: 10 },
+      { id: 'extra-liver', label: 'เพิ่มตับไก่ / กึ๋น', addPrice: 15 },
+      { id: 'extra-rice-portion', label: 'เพิ่มข้าวมัน', addPrice: 10 }
+    ];
+
+    /**
+     * State หลักของแอปพลิเคชัน
+     */
+    let activeCategory = 'all';
+    let cart = [];
+    let fulfillmentMode = 'pickup'; // 'pickup' | 'delivery'
+    let promoApplied = false;
+
+    // State ชั่วคราวสำหรับ Modal ปรับแต่งอาหาร
+    let modalState = {
+      item: null,
+      sizeId: 'regular',
+      partId: 'mixed',
+      addons: new Set(),
+      qty: 1
+    };
+
+    /**
+     * สร้างภาพประกอบการ์ดเมนูแบบ SVG เพื่อให้ดูน่ารับประทานและโหลดทันที 100%
+     */
+    function getMenuArtSVG(type) {
+      const arts = {
+        boiled: `
+          <svg viewBox="0 0 220 140" class="w-full h-full">
+            <rect width="220" height="140" fill="#FAF3E6"/>
+            <ellipse cx="110" cy="76" rx="72" ry="52" fill="#FFFFFF" stroke="#E5DAC7" stroke-width="2"/>
+            <ellipse cx="110" cy="76" rx="60" ry="42" fill="none" stroke="#2E6A58" stroke-width="1.5" stroke-dasharray="6 4" opacity="0.45"/>
+            <circle cx="84" cy="74" r="24" fill="#F8EBD2"/>
+            <ellipse cx="66" cy="96" rx="11" ry="7" fill="#3B8C54"/><ellipse cx="66" cy="96" rx="8" ry="4.5" fill="#D2EEBD"/>
+            <ellipse cx="86" cy="104" rx="11" ry="7" fill="#3B8C54"/><ellipse cx="86" cy="104" rx="8" ry="4.5" fill="#D2EEBD"/>
+            <g transform="translate(96, 52)">
+              <rect x="0" y="0" width="46" height="11" rx="5" fill="#FFF8EE" stroke="#E5D5BC"/>
+              <path d="M4 1 H42" stroke="#EAB668" stroke-width="4" stroke-linecap="round"/>
+              <rect x="3" y="14" width="48" height="11" rx="5" fill="#FFF8EE" stroke="#E5D5BC"/>
+              <path d="M7 15 H47" stroke="#EAB668" stroke-width="4" stroke-linecap="round"/>
+              <rect x="5" y="28" width="44" height="11" rx="5" fill="#FFF8EE" stroke="#E5D5BC"/>
+              <path d="M9 29 H45" stroke="#EAB668" stroke-width="4" stroke-linecap="round"/>
+            </g>
+            <circle cx="176" cy="40" r="18" fill="#FFFFFF" stroke="#E5DAC7"/>
+            <circle cx="176" cy="40" r="13" fill="#9E4A1E"/>
+            <circle cx="172" cy="38" r="2" fill="#E63946"/><circle cx="180" cy="43" r="2" fill="#2A9D8F"/>
+          </svg>`,
+        fried: `
+          <svg viewBox="0 0 220 140" class="w-full h-full">
+            <rect width="220" height="140" fill="#FDF1E2"/>
+            <ellipse cx="110" cy="76" rx="72" ry="52" fill="#FFFFFF" stroke="#E5DAC7" stroke-width="2"/>
+            <circle cx="82" cy="74" r="23" fill="#F8EBD2"/>
+            <g transform="translate(94, 50)">
+              <rect x="0" y="0" width="48" height="13" rx="6" fill="#C97322" stroke="#9A500F" stroke-width="1.5"/>
+              <rect x="3" y="15" width="50" height="13" rx="6" fill="#D9822B" stroke="#9A500F" stroke-width="1.5"/>
+              <rect x="5" y="30" width="46" height="13" rx="6" fill="#C97322" stroke="#9A500F" stroke-width="1.5"/>
+            </g>
+            <circle cx="176" cy="42" r="17" fill="#FFFFFF" stroke="#E5DAC7"/>
+            <circle cx="176" cy="42" r="12" fill="#D63B27"/>
+            <circle cx="173" cy="39" r="2" fill="#F4D35E"/>
+          </svg>`,
+        mixed: `
+          <svg viewBox="0 0 220 140" class="w-full h-full">
+            <rect width="220" height="140" fill="#F7F1E6"/>
+            <ellipse cx="110" cy="76" rx="74" ry="53" fill="#FFFFFF" stroke="#E5DAC7" stroke-width="2"/>
+            <circle cx="80" cy="78" r="22" fill="#F8EBD2"/>
+            <g transform="translate(96, 46)">
+              <rect x="0" y="0" width="45" height="11" rx="5" fill="#FFF8EE" stroke="#E5D5BC"/>
+              <path d="M4 1 H41" stroke="#EAB668" stroke-width="4" stroke-linecap="round"/>
+              <rect x="3" y="14" width="46" height="11" rx="5" fill="#FFF8EE" stroke="#E5D5BC"/>
+              <path d="M7 15 H45" stroke="#EAB668" stroke-width="4" stroke-linecap="round"/>
+              <rect x="4" y="29" width="48" height="12" rx="5" fill="#D47E22" stroke="#9A500F"/>
+              <rect x="6" y="44" width="44" height="12" rx="5" fill="#C46E1B" stroke="#9A500F"/>
+            </g>
+            <circle cx="176" cy="36" r="14" fill="#9E4A1E" stroke="#FFF" stroke-width="3"/>
+            <circle cx="182" cy="102" r="14" fill="#D63B27" stroke="#FFF" stroke-width="3"/>
+          </svg>`,
+        spicy: `
+          <svg viewBox="0 0 220 140" class="w-full h-full">
+            <rect width="220" height="140" fill="#FDECE8"/>
+            <ellipse cx="110" cy="76" rx="72" ry="52" fill="#FFFFFF" stroke="#E5DAC7" stroke-width="2"/>
+            <circle cx="80" cy="76" r="22" fill="#F8EBD2"/>
+            <g transform="translate(96, 50)">
+              <rect x="0" y="0" width="48" height="13" rx="6" fill="#C24124"/>
+              <rect x="4" y="16" width="50" height="13" rx="6" fill="#D9522B"/>
+              <rect x="6" y="32" width="44" height="13" rx="6" fill="#B5381D"/>
+              <circle cx="15" cy="8" r="2.5" fill="#32935B"/><circle cx="32" cy="22" r="2.5" fill="#F4D35E"/>
+              <circle cx="24" cy="38" r="2.5" fill="#32935B"/><circle cx="40" cy="10" r="2" fill="#FFFFFF"/>
+            </g>
+          </svg>`,
+        chopped: `
+          <svg viewBox="0 0 220 140" class="w-full h-full">
+            <rect width="220" height="140" fill="#F4F6F0"/>
+            <rect x="34" y="28" width="152" height="88" rx="44" fill="#FFFFFF" stroke="#2E6A58" stroke-width="2.5"/>
+            <g transform="translate(56, 44)">
+              <rect x="0" y="0" width="108" height="13" rx="6" fill="#FFF8EE" stroke="#E5D5BC"/>
+              <path d="M8 2 H100" stroke="#EAB668" stroke-width="4.5" stroke-linecap="round"/>
+              <rect x="0" y="18" width="108" height="13" rx="6" fill="#FFF8EE" stroke="#E5D5BC"/>
+              <path d="M8 20 H100" stroke="#EAB668" stroke-width="4.5" stroke-linecap="round"/>
+              <rect x="0" y="36" width="108" height="13" rx="6" fill="#FFF8EE" stroke="#E5D5BC"/>
+              <path d="M8 38 H100" stroke="#EAB668" stroke-width="4.5" stroke-linecap="round"/>
+            </g>
+            <circle cx="156" cy="90" r="9" fill="#6F292D"/>
+            <circle cx="64" cy="92" r="7" fill="#37965E"/>
+          </svg>`,
+        soup: `
+          <svg viewBox="0 0 220 140" class="w-full h-full">
+            <rect width="220" height="140" fill="#F3F7F4"/>
+            <circle cx="110" cy="74" r="48" fill="#2E6A58"/>
+            <circle cx="110" cy="74" r="41" fill="#FAF7F2"/>
+            <circle cx="110" cy="74" r="36" fill="#F2D28B"/>
+            <rect x="88" y="56" width="18" height="14" rx="4" fill="#DDF0C8" transform="rotate(-12 97 63)"/>
+            <rect x="114" y="72" width="18" height="14" rx="4" fill="#DDF0C8" transform="rotate(15 123 79)"/>
+            <circle cx="122" cy="58" r="7" fill="#8BA84B" stroke="#627D2C" stroke-width="1.5"/>
+            <circle cx="96" cy="86" r="2.5" fill="#2E6A58"/><circle cx="108" cy="64" r="2" fill="#2E6A58"/>
+          </svg>`,
+        rice: `
+          <svg viewBox="0 0 220 140" class="w-full h-full">
+            <rect width="220" height="140" fill="#FAF5EC"/>
+            <circle cx="110" cy="74" r="46" fill="#FFFFFF" stroke="#E2D5C0" stroke-width="2"/>
+            <circle cx="110" cy="74" r="35" fill="#F7E9CC"/>
+            <g fill="#DFC699">
+              <ellipse cx="96" cy="66" rx="4" ry="2" transform="rotate(-20 96 66)"/>
+              <ellipse cx="116" cy="62" rx="4" ry="2" transform="rotate(20 116 62)"/>
+              <ellipse cx="108" cy="80" rx="4" ry="2" transform="rotate(-10 108 80)"/>
+              <ellipse cx="122" cy="82" rx="4" ry="2" transform="rotate(35 122 82)"/>
+            </g>
+          </svg>`,
+        drink: `
+          <svg viewBox="0 0 220 140" class="w-full h-full">
+            <rect width="220" height="140" fill="#F8EFE4"/>
+            <path d="M84 32 L136 32 L128 118 C127 122 123 125 119 125 L101 125 C97 125 93 122 92 118 Z" fill="#FFFFFF" stroke="#D5C6B3" stroke-width="2"/>
+            <path d="M88 46 L132 46 L126 116 C125 119 122 121 119 121 L101 121 C98 121 95 119 94 116 Z" fill="#7D3B16"/>
+            <rect x="94" y="52" width="12" height="12" rx="2" fill="#FFFFFF" opacity="0.45" transform="rotate(10 100 58)"/>
+            <rect x="112" y="56" width="12" height="12" rx="2" fill="#FFFFFF" opacity="0.45" transform="rotate(-12 118 62)"/>
+            <path d="M118 14 L106 90" stroke="#2E6A58" stroke-width="4" stroke-linecap="round"/>
+          </svg>`
+      };
+      return arts[type] || arts.boiled;
+    }
+
+    /**
+     * แสดงผลแถบหมวดหมู่
+     */
+    function renderCategories() {
+      try {
+        const container = document.getElementById('categoryTabs');
+        container.innerHTML = categories.map(cat => {
+          const isActive = cat.id === activeCategory;
+          return `
+            <button
+              onclick="selectCategory('${cat.id}')"
+              class="shrink-0 px-5 py-2.5 rounded-full font-display text-sm font-medium transition-all ${
+                isActive
+                  ? 'bg-soy-900 text-cream-50 shadow-md'
+                  : 'bg-white text-soy-700 border border-cream-200 hover:bg-cream-100'
+              }"
+            >
+              ${cat.label}
+            </button>
+          `;
+        }).join('');
+      } catch (err) {
+        console.error('Error rendering categories:', err);
+      }
+    }
+
+    /**
+     * เปลี่ยนหมวดหมู่เมนูที่เลือก
+     */
+    function selectCategory(catId) {
+      activeCategory = catId;
+      renderCategories();
+      renderMenu();
+    }
+
+    /**
+     * ล้างตัวกรองการค้นหาเมนู
+     */
+    function resetMenuFilters() {
+      activeCategory = 'all';
+      const input = document.getElementById('menuSearchInput');
+      if (input) input.value = '';
+      renderCategories();
+      renderMenu();
+    }
+
+    /**
+     * แสดงผลรายการเมนูตามหมวดหมู่และคำค้นหา
+     */
+    function renderMenu() {
+      try {
+        const grid = document.getElementById('menuGrid');
+        const emptyState = document.getElementById('emptyMenuState');
+        const query = (document.getElementById('menuSearchInput')?.value || '').trim().toLowerCase();
+
+        const filtered = menuItems.filter(item => {
+          const matchCat = activeCategory === 'all' || item.category === activeCategory;
+          const matchQuery = !query || item.name.toLowerCase().includes(query) || item.desc.toLowerCase().includes(query);
+          return matchCat && matchQuery;
+        });
+
+        if (filtered.length === 0) {
+          grid.innerHTML = '';
+          emptyState.classList.remove('hidden');
+          return;
+        }
+
+        emptyState.classList.add('hidden');
+        grid.innerHTML = filtered.map(item => `
+          <article class="bg-white rounded-3xl border border-cream-200/90 overflow-hidden shadow-xs hover:shadow-warm transition-all flex flex-col group">
+            <!-- ภาพประกอบอาหาร -->
+            <div class="relative h-44 overflow-hidden bg-cream-100">
+              <div class="w-full h-full group-hover:scale-105 transition-transform duration-500">
+                ${getMenuArtSVG(item.artType)}
+              </div>
+              ${item.badge ? `
+                <span class="absolute top-3 left-3 text-[11px] font-display font-semibold px-3 py-1 rounded-full shadow-xs ${item.badgeColor}">
+                  ${item.badge}
+                </span>
+              ` : ''}
+            </div>
+
+            <!-- รายละเอียดเมนู -->
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-start justify-between gap-2">
+                  <h3 class="font-display font-bold text-lg text-soy-900 leading-snug">${item.name}</h3>
+                  <span class="font-display font-bold text-lg text-ginger-600 shrink-0">฿${item.price}</span>
+                </div>
+                <p class="text-xs sm:text-sm text-soy-700/75 mt-2 leading-relaxed">${item.desc}</p>
+              </div>
+
+              <!-- ปุ่มสั่งอาหาร -->
+              <div class="mt-5 pt-4 border-t border-cream-100 flex items-center justify-between gap-2">
+                ${item.customizable ? `
+                  <span class="text-[11px] text-soy-700/60">ปรับแต่งขนาด/ส่วนไก่ได้</span>
+                  <button
+                    onclick="openCustomizeModal('${item.id}')"
+                    class="inline-flex items-center gap-1.5 bg-soy-900 hover:bg-ginger-500 text-cream-50 text-xs font-display font-semibold px-4 py-2.5 rounded-full transition-colors active:scale-95"
+                  >
+                    <span>+ เลือกสั่ง</span>
+                  </button>
+                ` : `
+                  <span class="text-[11px] text-soy-700/60">พร้อมเสิร์ฟทันที</span>
+                  <button
+                    onclick="quickAddItem('${item.id}')"
+                    class="inline-flex items-center gap-1.5 bg-jade-700 hover:bg-jade-800 text-white text-xs font-display font-semibold px-4 py-2.5 rounded-full transition-colors active:scale-95"
+                  >
+                    <span>+ ใส่ตะกร้า</span>
+                  </button>
+                `}
+              </div>
+            </div>
+          </article>
+        `).join('');
+      } catch (err) {
+        console.error('Error rendering menu:', err);
+      }
+    }
+
+    /**
+     * เพิ่มเมนูที่ไม่ต้องปรับแต่งลงตะกร้าทันที (เช่น น้ำซุป, เครื่องดื่ม)
+     */
+    function quickAddItem(itemId) {
+      const item = menuItems.find(m => m.id === itemId);
+      if (!item) return;
+
+      const existing = cart.find(c => c.key === item.id);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({
+          key: item.id,
+          id: item.id,
+          name: item.name,
+          unitPrice: item.price,
+          qty: 1,
+          optionsText: ''
+        });
+      }
+      updateCartUI();
+      showToast(`เพิ่ม "${item.name}" ลงตะกร้าแล้ว`);
+    }
+
+    /**
+     * เปิด Modal ปรับแต่งเมนู (ขนาด, ส่วนไก่, ท็อปปิ้ง)
+     */
+    function openCustomizeModal(itemId) {
+      const item = menuItems.find(m => m.id === itemId);
+      if (!item) return;
+
+      modalState = {
+        item,
+        sizeId: 'regular',
+        partId: 'mixed',
+        addons: new Set(),
+        qty: 1
+      };
+
+      document.getElementById('modalDishName').textContent = item.name;
+      document.getElementById('modalDishBasePrice').textContent = `ราคาเริ่มต้น ฿${item.price}`;
+      document.getElementById('dishNoteInput').value = '';
+      document.getElementById('modalQty').textContent = '1';
+
+      // แสดงหรือซ่อนส่วนเลือกเนื้อไก่
+      const partSection = document.getElementById('chickenPartSection');
+      partSection.style.display = item.hasParts ? 'block' : 'none';
+
+      renderModalOptions();
+      updateModalPrice();
+
+      const modal = document.getElementById('customizeModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    /**
+     * ปิด Modal ปรับแต่งเมนู
+     */
+    function closeCustomizeModal() {
+      const modal = document.getElementById('customizeModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    /**
+     * เรนเดอร์ตัวเลือกภายใน Modal ปรับแต่ง
+     */
+    function renderModalOptions() {
+      // ขนาด
+      document.getElementById('sizeOptions').innerHTML = sizeChoices.map(s => {
+        const active = modalState.sizeId === s.id;
+        return `
+          <button
+            type="button"
+            onclick="selectModalSize('${s.id}')"
+            class="p-2.5 rounded-xl border text-center transition-all ${
+              active
+                ? 'border-ginger-500 bg-ginger-500/10 text-soy-900 font-semibold'
+                : 'border-cream-200 bg-white text-soy-700 hover:bg-cream-50'
+            }"
+          >
+            <div class="text-xs font-display">${s.label}</div>
+            <div class="text-[11px] ${active ? 'text-ginger-600' : 'text-soy-700/60'}">${s.addPrice > 0 ? `+฿${s.addPrice}` : 'ราคาปกติ'}</div>
+          </button>
+        `;
+      }).join('');
+
+      // ส่วนไก่
+      document.getElementById('partOptions').innerHTML = partChoices.map(p => {
+        const active = modalState.partId === p.id;
+        return `
+          <button
+            type="button"
+            onclick="selectModalPart('${p.id}')"
+            class="px-3 py-2.5 rounded-xl border text-left text-xs font-medium transition-all ${
+              active
+                ? 'border-jade-700 bg-jade-50 text-jade-800 font-semibold'
+                : 'border-cream-200 bg-white text-soy-700 hover:bg-cream-50'
+            }"
+          >
+            ${p.label}
+          </button>
+        `;
+      }).join('');
+
+      // ท็อปปิ้งเพิ่มเติม
+      document.getElementById('addonOptions').innerHTML = addonChoices.map(a => {
+        const checked = modalState.addons.has(a.id);
+        return `
+          <label
+            onclick="toggleModalAddon('${a.id}')"
+            class="flex items-center justify-between p-3 rounded-xl border cursor-pointer transition-all ${
+              checked
+                ? 'border-ginger-500 bg-ginger-500/5'
+                : 'border-cream-200 bg-white hover:bg-cream-50'
+            }"
+          >
+            <div class="flex items-center gap-2.5">
+              <span class="w-4 h-4 rounded flex items-center justify-center border text-[10px] ${
+                checked ? 'bg-ginger-500 border-ginger-500 text-white' : 'border-soy-700/30 bg-white'
+              }">${checked ? '✓' : ''}</span>
+              <span class="text-xs font-medium text-soy-900">${a.label}</span>
+            </div>
+            <span class="text-xs font-semibold ${a.addPrice > 0 ? 'text-ginger-600' : 'text-soy-700/50'}">
+              ${a.addPrice > 0 ? `+฿${a.addPrice}` : 'ฟรี'}
+            </span>
+          </label>
+        `;
+      }).join('');
+    }
+
+    function selectModalSize(id) {
+      modalState.sizeId = id;
+      renderModalOptions();
+      updateModalPrice();
+    }
+
+    function selectModalPart(id) {
+      modalState.partId = id;
+      renderModalOptions();
+    }
+
+    function toggleModalAddon(id) {
+      if (modalState.addons.has(id)) {
+        modalState.addons.delete(id);
+      } else {
+        modalState.addons.add(id);
+      }
+      renderModalOptions();
+      updateModalPrice();
+    }
+
+    function changeModalQty(delta) {
+      modalState.qty = Math.max(1, modalState.qty + delta);
+      document.getElementById('modalQty').textContent = modalState.qty;
+      updateModalPrice();
+    }
+
+    function calculateModalUnitPrice() {
+      if (!modalState.item) return 0;
+      const sizeObj = sizeChoices.find(s => s.id === modalState.sizeId);
+      let price = modalState.item.price + (sizeObj ? sizeObj.addPrice : 0);
+      modalState.addons.forEach(addonId => {
+        const addonObj = addonChoices.find(a => a.id === addonId);
+        if (addonObj) price += addonObj.addPrice;
+      });
+      return price;
+    }
+
+    function updateModalPrice() {
+      const total = calculateModalUnitPrice() * modalState.qty;
+      document.getElementById('modalTotalBtnPrice').textContent = `฿${total.toLocaleString()}`;
+    }
+
+    /**
+     * ยืนยันเพิ่มรายการที่ปรับแต่งแล้วลงตะกร้า
+     */
+    function confirmAddCustomizedItem() {
+      try {
+        const item = modalState.item;
+        if (!item) return;
+
+        const sizeObj = sizeChoices.find(s => s.id === modalState.sizeId);
+        const partObj = partChoices.find(p => p.id === modalState.partId);
+        const note = document.getElementById('dishNoteInput').value.trim();
+
+        const detailParts = [];
+        if (sizeObj) detailParts.push(`ขนาด${sizeObj.label}`);
+        if (item.hasParts && partObj) detailParts.push(partObj.label);
+
+        const sortedAddons = Array.from(modalState.addons).sort();
+        sortedAddons.forEach(aid => {
+          const ao = addonChoices.find(a => a.id === aid);
+          if (ao) detailParts.push(ao.label);
+        });
+        if (note) detailParts.push(`หมายเหตุ: ${note}`);
+
+        const optionsText = detailParts.join(' • ');
+        const uniqueKey = `${item.id}|${modalState.sizeId}|${modalState.partId}|${sortedAddons.join(',')}|${note}`;
+        const unitPrice = calculateModalUnitPrice();
+
+        const existing = cart.find(c => c.key === uniqueKey);
+        if (existing) {
+          existing.qty += modalState.qty;
+        } else {
+          cart.push({
+            key: uniqueKey,
+            id: item.id,
+            name: item.name,
+            unitPrice,
+            qty: modalState.qty,
+            optionsText
+          });
+        }
+
+        closeCustomizeModal();
+        updateCartUI();
+        showToast(`เพิ่ม "${item.name}" (${modalState.qty} จาน) ลงตะกร้าแล้ว`);
+      } catch (err) {
+        console.error('Error adding customized item:', err);
+      }
+    }
+
+    /**
+     * เปิด-ปิด ลิ้นชักตะกร้าสินค้า
+     */
+    function toggleCart(open) {
+      const overlay = document.getElementById('cartOverlay');
+      if (open) {
+        overlay.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+      } else {
+        overlay.classList.add('hidden');
+        document.body.style.overflow = '';
+      }
+    }
+
+    /**
+     * เปลี่ยนวิธีรับอาหาร (รับที่ร้าน / เดลิเวอรี)
+     */
+    function setFulfillment(mode) {
+      fulfillmentMode = mode;
+      const btnPickup = document.getElementById('btnPickup');
+      const btnDelivery = document.getElementById('btnDelivery');
+
+      if (mode === 'pickup') {
+        btnPickup.className = 'py-2 text-xs font-display font-semibold rounded-lg bg-white text-soy-900 shadow-xs transition-all';
+        btnDelivery.className = 'py-2 text-xs font-display font-semibold rounded-lg text-soy-700 hover:text-soy-900 transition-all';
+      } else {
+        btnDelivery.className = 'py-2 text-xs font-display font-semibold rounded-lg bg-white text-soy-900 shadow-xs transition-all';
+        btnPickup.className = 'py-2 text-xs font-display font-semibold rounded-lg text-soy-700 hover:text-soy-900 transition-all';
+      }
+      updateCartUI();
+    }
+
+    /**
+     * เพิ่ม/ลดจำนวนสินค้าภายในตะกร้า
+     */
+    function updateCartItemQty(index, delta) {
+      if (!cart[index]) return;
+      cart[index].qty += delta;
+      if (cart[index].qty <= 0) {
+        const removedName = cart[index].name;
+        cart.splice(index, 1);
+        showToast(`นำ "${removedName}" ออกจากตะกร้าแล้ว`);
+      }
+      updateCartUI();
+    }
+
+    /**
+     * ตรวจสอบและใช้โค้ดส่วนลด
+     */
+    function applyPromoCode() {
+      const input = document.getElementById('promoInput');
+      const code = (input.value || '').trim().toUpperCase();
+      if (code === 'KOYOK10') {
+        promoApplied = true;
+        updateCartUI();
+        showToast('ใช้โค้ดส่วนลด KOYOK10 ลด 10% สำเร็จ!');
+      } else {
+        promoApplied = false;
+        updateCartUI();
+        showToast('ไม่พบโค้ดส่วนลดนี้ (ลองใช้ KOYOK10)', true);
+      }
+    }
+
+    /**
+     * คำนวณยอดเงินในตะกร้าทั้งหมด
+     */
+    function calculateTotals() {
+      const subtotal = cart.reduce((sum, item) => sum + (item.unitPrice * item.qty), 0);
+      const discount = promoApplied ? Math.round(subtotal * 0.10) : 0;
+      const deliveryFee = (fulfillmentMode === 'delivery' && cart.length > 0) ? 20 : 0;
+      const grandTotal = Math.max(0, subtotal - discount + deliveryFee);
+      return { subtotal, discount, deliveryFee, grandTotal };
+    }
+
+    /**
+     * อัปเดต UI ตะกร้าสินค้าทั้งหมด (Badge, ลิ้นชัก, แถบมือถือ)
+     */
+    function updateCartUI() {
+      try {
+        const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+        const { subtotal, discount, deliveryFee, grandTotal } = calculateTotals();
+
+        // อัปเดตตัวเลข Badge
+        document.getElementById('cartCountBadge').textContent = totalQty;
+        document.getElementById('drawerItemCount').textContent = `${totalQty} รายการ`;
+
+        // แถบตะกร้าลอยสำหรับมือถือ
+        const mobileBar = document.getElementById('mobileCartBar');
+        if (totalQty > 0) {
+          mobileBar.classList.remove('hidden');
+          document.getElementById('mobileCartCount').textContent = totalQty;
+          document.getElementById('mobileCartTotal').textContent = `฿${grandTotal.toLocaleString()}`;
+        } else {
+          mobileBar.classList.add('hidden');
+        }
+
+        // รายการภายในตะกร้า
+        const container = document.getElementById('cartItemsContainer');
+        const footer = document.getElementById('cartFooter');
+
+        if (cart.length === 0) {
+          footer.classList.add('hidden');
+          container.innerHTML = `
+            <div class="h-full flex flex-col items-center justify-center text-center py-12">
+              <div class="w-16 h-16 rounded-full bg-cream-100 flex items-center justify-center text-3xl mb-3">🍽️</div>
+              <h4 class="font-display font-bold text-soy-900">ตะกร้าของคุณยังว่างอยู่</h4>
+              <p class="text-xs text-soy-700/70 mt-1 max-w-[220px]">เลือกเมนูข้าวมันไก่ต้ม ไก่ทอด หรือน้ำซุปฟักหอมๆ ได้เลยครับ</p>
+              <button onclick="toggleCart(false)" class="mt-5 px-5 py-2.5 rounded-full bg-ginger-500 text-white font-display text-xs font-semibold hover:bg-ginger-600 transition-colors">
+                ไปเลือกเมนูอาหาร
+              </button>
+            </div>
+          `;
+          return;
+        }
+
+        footer.classList.remove('hidden');
+        container.innerHTML = cart.map((item, idx) => `
+          <div class="flex items-start justify-between gap-3 pb-4 border-b border-cream-100 last:border-b-0">
+            <div class="flex-1">
+              <div class="font-display font-semibold text-sm text-soy-900">${item.name}</div>
+              ${item.optionsText ? `<div class="text-[11px] text-soy-700/70 mt-0.5 leading-relaxed">${item.optionsText}</div>` : ''}
+              <div class="text-xs font-bold text-ginger-600 mt-1.5">฿${(item.unitPrice * item.qty).toLocaleString()}</div>
+            </div>
+            <div class="flex items-center gap-2 bg-cream-100 rounded-full px-1.5 py-1 shrink-0">
+              <button onclick="updateCartItemQty(${idx}, -1)" class="w-6 h-6 rounded-full bg-white hover:bg-cream-200 text-soy-900 text-xs font-bold flex items-center justify-center shadow-2xs">−</button>
+              <span class="text-xs font-display font-bold min-w-[16px] text-center">${item.qty}</span>
+              <button onclick="updateCartItemQty(${idx}, 1)" class="w-6 h-6 rounded-full bg-white hover:bg-cream-200 text-soy-900 text-xs font-bold flex items-center justify-center shadow-2xs">+</button>
+            </div>
+          </div>
+        `).join('');
+
+        // อัปเดตสรุปราคา
+        document.getElementById('cartSubtotal').textContent = `฿${subtotal.toLocaleString()}`;
+        document.getElementById('cartGrandTotal').textContent = `฿${grandTotal.toLocaleString()}`;
+
+        const discountRow = document.getElementById('discountRow');
+        if (discount > 0) {
+          discountRow.classList.remove('hidden');
+          document.getElementById('cartDiscount').textContent = `-฿${discount.toLocaleString()}`;
+        } else {
+          discountRow.classList.add('hidden');
+        }
+
+        const deliveryRow = document.getElementById('deliveryFeeRow');
+        if (deliveryFee > 0) {
+          deliveryRow.classList.remove('hidden');
+        } else {
+          deliveryRow.classList.add('hidden');
+        }
+      } catch (err) {
+        console.error('Error updating cart UI:', err);
+      }
+    }
+
+    /**
+     * ยืนยันคำสั่งซื้อและสร้างบัตรคิวจำลอง (ไม่ใช้ alert)
+     */
+    function submitOrder() {
+      if (cart.length === 0) return;
+
+      const name = document.getElementById('customerName').value.trim();
+      const phone = document.getElementById('customerPhone').value.trim();
+
+      if (!name || !phone) {
+        showToast('กรุณากรอกชื่อและเบอร์โทรศัพท์ก่อนยืนยันครับ', true);
+        if (!name) document.getElementById('customerName').focus();
+        else document.getElementById('customerPhone').focus();
+        return;
+      }
+
+      const { grandTotal } = calculateTotals();
+      const randomQueue = String(Math.floor(Math.random() * 89) + 10).padStart(3, '0');
+      const prefix = fulfillmentMode === 'pickup' ? 'A' : 'D';
+
+      document.getElementById('receiptQueueNo').textContent = `#${prefix}-${randomQueue}`;
+      document.getElementById('receiptMeta').textContent = `${
+        fulfillmentMode === 'pickup' ? 'รับเองที่ร้าน • รอประมาณ 10–15 นาที' : 'เดลิเวอรีจัดส่งถึงที่ • ประมาณ 25–35 นาที'
+      } • คุณ${name}`;
+
+      document.getElementById('receiptSummaryList').innerHTML = cart.map(c => `
+        <div class="flex justify-between gap-2">
+          <span>${c.qty}x ${c.name}${c.optionsText ? ` <span class="text-soy-700/60">(${c.optionsText})</span>` : ''}</span>
+          <span class="font-semibold shrink-0">฿${(c.unitPrice * c.qty).toLocaleString()}</span>
+        </div>
+      `).join('');
+
+      document.getElementById('receiptTotal').textContent = `฿${grandTotal.toLocaleString()}`;
+
+      // ล้างตะกร้าและเปิด Modal ใบเสร็จ
+      cart = [];
+      promoApplied = false;
+      document.getElementById('promoInput').value = '';
+      updateCartUI();
+      toggleCart(false);
+
+      const receiptModal = document.getElementById('receiptModal');
+      receiptModal.classList.remove('hidden');
+      receiptModal.classList.add('flex');
+    }
+
+    function closeReceiptModal() {
+      const receiptModal = document.getElementById('receiptModal');
+      receiptModal.classList.add('hidden');
+      receiptModal.classList.remove('flex');
+    }
+
+    /**
+     * สลับเมนูบนหน้าจอมือถือ
+     */
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobileMenu');
+      menu.classList.toggle('hidden');
+    }
+
+    /**
+     * คัดลอกข้อความลงคลิปบอร์ดอย่างปลอดภัยพร้อมแสดง Toast
+     */
+    function copyText(text, successMsg) {
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => fallbackCopy(text, successMsg));
+        } else {
+          fallbackCopy(text, successMsg);
+        }
+      } catch (err) {
+        fallbackCopy(text, successMsg);
+      }
+    }
+
+    function fallbackCopy(text, successMsg) {
+      const el = document.createElement('textarea');
+      el.value = text;
+      document.body.appendChild(el);
+      el.select();
+      document.execCommand('copy');
+      document.body.removeChild(el);
+      showToast(successMsg);
+    }
+
+    /**
+     * แสดงการแจ้งเตือนมุมขวาบน (Toast Notification)
+     */
+    function showToast(message, isError = false) {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      toast.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-2xl shadow-lg text-xs sm:text-sm font-medium border transition-all duration-300 translate-y-0 opacity-100 ${
+        isError
+          ? 'bg-red-50 text-red-800 border-red-200'
+          : 'bg-soy-900 text-cream-50 border-white/10'
+      }`;
+      toast.innerHTML = `
+        <span class="${isError ? 'text-red-500' : 'text-ginger-400'} font-bold">${isError ? '!' : '✓'}</span>
+        <span>${message}</span>
+      `;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(-8px)';
+        setTimeout(() => toast.remove(), 300);
+      }, 2600);
+    }
+
+    /**
+     * ตรวจสอบเวลาปัจจุบันเพื่อแสดงสถานะเปิด-ปิดร้านอัตโนมัติ (07:00 - 15:30 น.)
+     */
+    function updateShopOpenStatus() {
+      try {
+        const now = new Date();
+        const mins = now.getHours() * 60 + now.getMinutes();
+        const isOpen = mins >= 420 && mins <= 930; // 07:00 (420) - 15:30 (930)
+        const dot = document.getElementById('openStatusDot');
+        const text = document.getElementById('openStatusText');
+
+        if (isOpen) {
+          dot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse';
+          text.textContent = 'ขณะนี้เปิดให้บริการ • 07:00 – 15:30 น. (สั่งออนไลน์ได้เลย)';
+        } else {
+          dot.className = 'w-2.5 h-2.5 rounded-full bg-amber-500';
+          text.textContent = 'เปิดให้บริการทุกวัน 07:00 – 15:30 น. (สั่งจองล่วงหน้าได้)';
+        }
+      } catch (err) {
+        console.error('Error checking shop hours:', err);
+      }
+    }
+
+    /**
+     * เริ่มต้นการทำงานเมื่อโหลดหน้าเว็บเสร็จ
+     */
+    document.addEventListener('DOMContentLoaded', () => {
+      updateShopOpenStatus();
+      renderCategories();
+      renderMenu();
+      updateCartUI();
+
+      // ปิด Modal เมื่อกดปุ่ม Escape
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeCustomizeModal();
+          toggleCart(false);
+          closeReceiptModal();
+        }
+      });
+    });
+  </script>
+</body>
+</html>
