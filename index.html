@@ -1,0 +1,1185 @@
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Golden Nectar - น้ำผึ้งแท้ 100% จากธรรมชาติ</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Prompt & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Prompt', 'Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        honey: {
+                            50: '#FFFBEB',
+                            100: '#FEF3C7',
+                            200: '#FDE68A',
+                            300: '#FCD34D',
+                            400: '#FBBF24',
+                            500: '#F59E0B',
+                            600: '#D97706',
+                            700: '#B45309',
+                            800: '#92400E',
+                            900: '#78350F',
+                        },
+                        cream: '#FFFDF7'
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'float-delayed': 'float 6s ease-in-out 3s infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'drip': 'drip 3s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-15px)' },
+                        },
+                        drip: {
+                            '0%, 100%': { transform: 'scaleY(1)' },
+                            '50%': { transform: 'scaleY(1.08)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Scrollbar & Subtle Effects */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FFFBEB;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #F59E0B;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #D97706;
+        }
+        .honeycomb-bg {
+            background-image: radial-gradient(#FDE68A 1.5px, transparent 1.5px), radial-gradient(#FDE68A 1.5px, #FFFDF7 1.5px);
+            background-size: 40px 40px;
+            background-position: 0 0, 20px 20px;
+        }
+        .reveal {
+            opacity: 0;
+            transform: translateY(25px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="bg-cream text-stone-800 font-sans antialiased selection:bg-honey-300 selection:text-honey-900 overflow-x-hidden">
+
+    <!-- Toast Notification Container (Replaces alert) -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- Navigation Bar -->
+    <header class="sticky top-0 z-40 bg-white/85 backdrop-blur-md border-b border-honey-100 shadow-sm transition-all">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Brand Logo -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-honey-400 to-honey-600 flex items-center justify-center text-white shadow-md shadow-honey-200 group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-jar text-xl"></i>
+                    </div>
+                    <div>
+                        <span id="nav-brand-name" class="font-bold text-xl sm:text-2xl tracking-tight text-honey-900 block leading-none">Golden Nectar</span>
+                        <span class="text-xs text-honey-600 font-medium tracking-wider">น้ำผึ้งแท้ 100% จากธรรมชาติ</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Menu -->
+                <nav class="hidden md:flex items-center gap-8 font-medium text-stone-600">
+                    <a href="#home" class="hover:text-honey-600 transition-colors">หน้าแรก</a>
+                    <a href="#features" class="hover:text-honey-600 transition-colors">จุดเด่นของเรา</a>
+                    <a href="#products" class="hover:text-honey-600 transition-colors">สินค้าทั้งหมด</a>
+                    <a href="#contact" class="hover:text-honey-600 transition-colors">ติดต่อเรา</a>
+                </nav>
+
+                <!-- Action Buttons -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <!-- Cart Button -->
+                    <button onclick="toggleCartModal()" class="relative p-3 rounded-2xl bg-honey-50 hover:bg-honey-100 text-honey-800 transition-colors border border-honey-200" aria-label="ตะกร้าสินค้า">
+                        <i class="fa-solid fa-basket-shopping text-lg"></i>
+                        <span id="cart-badge" class="absolute -top-1.5 -right-1.5 bg-honey-600 text-white text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center shadow-sm">0</span>
+                    </button>
+
+                    <!-- Admin Panel Toggle Button -->
+                    <button onclick="openAdminAuthOrPanel()" class="flex items-center gap-2 px-3.5 py-2.5 sm:px-4 sm:py-2.5 rounded-2xl bg-stone-800 hover:bg-stone-900 text-white text-sm font-medium shadow-sm transition-all hover:shadow">
+                        <i class="fa-solid fa-sliders text-honey-400"></i>
+                        <span class="hidden sm:inline">จัดการร้าน (Admin)</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative honeycomb-bg pt-12 pb-20 lg:pt-20 lg:pb-28 overflow-hidden">
+        <!-- Decorative Floating Elements -->
+        <div class="absolute top-12 left-10 w-24 h-24 bg-honey-300/30 rounded-full blur-2xl animate-pulse-slow pointer-events-none"></div>
+        <div class="absolute bottom-10 right-10 w-40 h-40 bg-amber-300/30 rounded-full blur-3xl animate-pulse-slow pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Text Content -->
+                <div class="lg:col-span-7 text-center lg:text-left space-y-6">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-honey-100 border border-honey-200 text-honey-800 text-sm font-semibold shadow-sm animate-bounce">
+                        <span class="w-2.5 h-2.5 rounded-full bg-honey-500"></span>
+                        <span id="hero-badge">รับประกันน้ำผึ้งแท้ 100% ไม่ผสมน้ำตาล</span>
+                    </div>
+                    
+                    <h1 id="hero-title" class="text-4xl sm:text-5xl lg:text-6xl font-bold text-stone-900 leading-tight">
+                        ความหวานบริสุทธิ์จาก <span class="text-transparent bg-clip-text bg-gradient-to-r from-honey-500 to-amber-600">เกสรดอกไม้ป่า</span> สู่ขวดแก้ว
+                    </h1>
+                    
+                    <p id="hero-subtitle" class="text-base sm:text-lg text-stone-600 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        คัดสรรน้ำผึ้งคุณภาพเยี่ยมจากฟาร์มผึ้งธรรมชาติทางภาคเหนือ ผ่านกระบวนการเก็บเกี่ยวอย่างพิถีพิถัน คงคุณค่าทางสารอาหาร วิตามิน และเอนไซม์ธรรมชาติไว้อย่างครบถ้วน
+                    </p>
+                    
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#products" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-r from-honey-500 to-amber-600 hover:from-honey-600 hover:to-amber-700 text-white font-semibold text-lg shadow-lg shadow-honey-500/30 transition-all hover:-translate-y-0.5 flex items-center justify-center gap-2">
+                            <span>เลือกซื้อน้ำผึ้ง</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                        <a href="#features" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-white hover:bg-honey-50 text-stone-700 font-semibold text-lg border border-honey-200 shadow-sm transition-all flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-award text-honey-500"></i>
+                            <span>มาตรฐานของเรา</span>
+                        </a>
+                    </div>
+
+                    <!-- Trust Metrics -->
+                    <div class="grid grid-cols-3 gap-4 pt-6 border-t border-honey-200/60 max-w-lg mx-auto lg:mx-0">
+                        <div>
+                            <p class="text-2xl sm:text-3xl font-bold text-honey-700">100%</p>
+                            <p class="text-xs sm:text-sm text-stone-500">น้ำผึ้งแท้ธรรมชาติ</p>
+                        </div>
+                        <div>
+                            <p class="text-2xl sm:text-3xl font-bold text-honey-700">0%</p>
+                            <p class="text-xs sm:text-sm text-stone-500">สารกันบูดและน้ำตาล</p>
+                        </div>
+                        <div>
+                            <p class="text-2xl sm:text-3xl font-bold text-honey-700">4.9★</p>
+                            <p class="text-xs sm:text-sm text-stone-500">รีวิวจากลูกค้าจริง</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hero Image with Animation -->
+                <div class="lg:col-span-5 relative flex justify-center">
+                    <div class="relative w-full max-w-md animate-float">
+                        <!-- Decorative Glow -->
+                        <div class="absolute inset-0 bg-gradient-to-tr from-honey-400 to-amber-200 rounded-[2.5rem] rotate-6 scale-95 opacity-50 blur-lg"></div>
+                        
+                        <!-- Main Image Card -->
+                        <div class="relative bg-white p-3 rounded-[2.5rem] shadow-2xl border border-honey-100">
+                            <img id="hero-image" 
+                                 src="https://images.unsplash.com/photo-1587049352846-4a222e784d38?auto=format&fit=crop&w=800&q=80" 
+                                 onerror="this.src='https://placehold.co/600x600/FEF3C7/B45309?text=Pure+Honey+100%25'"
+                                 alt="น้ำผึ้งแท้ 100%" 
+                                 class="w-full h-80 sm:h-96 object-cover rounded-[2rem]">
+                            
+                            <!-- Floating Badge on Image -->
+                            <div class="absolute -bottom-5 -left-4 sm:-left-6 bg-white p-4 rounded-2xl shadow-xl border border-honey-100 flex items-center gap-3 animate-float-delayed">
+                                <div class="w-12 h-12 rounded-xl bg-honey-100 text-honey-600 flex items-center justify-center text-2xl">
+                                    <i class="fa-solid fa-certificate"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-stone-400 font-medium">การันตีคุณภาพ</p>
+                                    <p class="text-sm font-bold text-stone-800">เก็บสดใหม่จากรัง</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-16 sm:py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+                <span class="text-honey-600 font-semibold text-sm tracking-wider uppercase">ทำไมต้องเลือกเรา</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-stone-900 mt-2">ความใส่ใจในทุกหยดของน้ำผึ้ง</h2>
+                <p class="text-stone-500 mt-3">เราดูแลตั้งแต่แหล่งดอกไม้ ธรรมชาติของผึ้ง ไปจนถึงการบรรจุขวดที่สะอาดปลอดภัย</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Feature 1 -->
+                <div class="reveal bg-honey-50/60 p-8 rounded-3xl border border-honey-100 hover:shadow-lg hover:-translate-y-1 transition-all">
+                    <div class="w-14 h-14 rounded-2xl bg-honey-500 text-white flex items-center justify-center text-2xl shadow-md shadow-honey-200 mb-6">
+                        <i class="fa-solid fa-leaf"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-stone-900 mb-3">ธรรมชาติ 100% ไร้สารเคมี</h3>
+                    <p class="text-stone-600 leading-relaxed">เก็บเกี่ยวจากแหล่งธรรมชาติที่ปราศจากยาฆ่าแมลง ไม่ผ่านการปรุงแต่งสี กลิ่น หรือผสมน้ำเชื่อมใดๆ ทั้งสิ้น</p>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="reveal bg-honey-50/60 p-8 rounded-3xl border border-honey-100 hover:shadow-lg hover:-translate-y-1 transition-all" style="transition-delay: 100ms;">
+                    <div class="w-14 h-14 rounded-2xl bg-amber-500 text-white flex items-center justify-center text-2xl shadow-md shadow-amber-200 mb-6">
+                        <i class="fa-solid fa-droplet"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-stone-900 mb-3">ไม่ผ่านความร้อนสูง (Raw Honey)</h3>
+                    <p class="text-stone-600 leading-relaxed">กรองสะอาดด้วยวิธีธรรมชาติโดยไม่ผ่านความร้อนสูง ทำให้เอนไซม์ สารต้านอนุมูลอิสระ และกลิ่นหอมของเกสรยังอยู่ครบ</p>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="reveal bg-honey-50/60 p-8 rounded-3xl border border-honey-100 hover:shadow-lg hover:-translate-y-1 transition-all" style="transition-delay: 200ms;">
+                    <div class="w-14 h-14 rounded-2xl bg-honey-600 text-white flex items-center justify-center text-2xl shadow-md shadow-honey-200 mb-6">
+                        <i class="fa-solid fa-shield-heart"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-stone-900 mb-3">ตรวจสอบย้อนกลับได้ทุกขวด</h3>
+                    <p class="text-stone-600 leading-relaxed">ผ่านการตรวจค่าความชื้นและมาตรฐานความบริสุทธิ์ มั่นใจได้ในคุณภาพและความปลอดภัยสำหรับทุกคนในครอบครัว</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="py-16 sm:py-24 bg-gradient-to-b from-cream to-honey-50/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4 reveal">
+                <div>
+                    <span class="text-honey-600 font-semibold text-sm tracking-wider uppercase">สินค้าแนะนำของเรา</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-stone-900 mt-1">เลือกน้ำผึ้งที่ใช่สำหรับคุณ</h2>
+                </div>
+                
+                <!-- Category Filter -->
+                <div id="category-filters" class="flex flex-wrap gap-2">
+                    <button onclick="filterProducts('all')" class="filter-btn active px-4 py-2 rounded-xl text-sm font-medium bg-honey-600 text-white shadow-sm transition-all">ทั้งหมด</button>
+                    <button onclick="filterProducts('ดอกลำไย')" class="filter-btn px-4 py-2 rounded-xl text-sm font-medium bg-white text-stone-600 hover:bg-honey-100 border border-honey-200 transition-all">น้ำผึ้งดอกลำไย</button>
+                    <button onclick="filterProducts('ดอกไม้ป่า')" class="filter-btn px-4 py-2 rounded-xl text-sm font-medium bg-white text-stone-600 hover:bg-honey-100 border border-honey-200 transition-all">น้ำผึ้งดอกไม้ป่า</button>
+                    <button onclick="filterProducts('รวงผึ้ง')" class="filter-btn px-4 py-2 rounded-xl text-sm font-medium bg-white text-stone-600 hover:bg-honey-100 border border-honey-200 transition-all">รวงผึ้งสด</button>
+                </div>
+            </div>
+
+            <!-- Products Grid (Rendered dynamically via JS) -->
+            <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Product Cards will be injected here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact & Footer Section -->
+    <footer id="contact" class="bg-white border-t border-honey-200 pt-16 pb-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-12 border-b border-stone-100">
+                <!-- Store Info -->
+                <div class="space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-honey-500 flex items-center justify-center text-white">
+                            <i class="fa-solid fa-jar"></i>
+                        </div>
+                        <span id="footer-brand-name" class="font-bold text-xl text-honey-900">Golden Nectar</span>
+                    </div>
+                    <p id="footer-about" class="text-stone-500 text-sm leading-relaxed">
+                        ผู้ผลิตและจัดจำหน่ายน้ำผึ้งแท้ 100% จากธรรมชาติ ส่งตรงจากฟาร์มผึ้งคุณภาพถึงมือคุณ เพื่อสุขภาพที่ดีในทุกๆ วัน
+                    </p>
+                </div>
+
+                <!-- Contact Details -->
+                <div class="space-y-3">
+                    <h4 class="font-bold text-stone-900 text-lg">ติดต่อสอบถาม / สั่งซื้อ</h4>
+                    <ul class="space-y-2.5 text-sm text-stone-600">
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-phone text-honey-500 w-4"></i>
+                            <span id="contact-phone">089-123-4567</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-brands fa-line text-green-500 text-base w-4"></i>
+                            <span id="contact-line">@goldenhoney100</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-location-dot text-honey-500 w-4 mt-1"></i>
+                            <span id="contact-address">อ.เมือง จ.ลำปาง 52000 (ฟาร์มผึ้งธรรมชาติภาคเหนือ)</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Quick Admin Access Card -->
+                <div class="bg-honey-50 p-6 rounded-3xl border border-honey-200">
+                    <h4 class="font-bold text-honey-900 mb-2 flex items-center gap-2">
+                        <i class="fa-solid fa-user-shield text-honey-600"></i>
+                        สำหรับเจ้าของร้าน
+                    </h4>
+                    <p class="text-xs text-stone-600 mb-4">สามารถเข้าสู่ระบบแอดมินเพื่อเพิ่มสินค้า แก้ไขราคา รูปภาพ หรือเปลี่ยนข้อความบนหน้าเว็บไซต์ได้ทันที</p>
+                    <button onclick="openAdminAuthOrPanel()" class="w-full py-2.5 px-4 rounded-xl bg-honey-600 hover:bg-honey-700 text-white text-sm font-medium transition-colors shadow-sm">
+                        เปิดระบบจัดการหลังบ้าน
+                    </button>
+                </div>
+            </div>
+
+            <div class="pt-8 text-center text-xs text-stone-400 flex flex-col sm:flex-row justify-between items-center gap-2">
+                <p>&copy; 2026 <span id="copyright-name">Golden Nectar</span>. สงวนลิขสิทธิ์ทั้งหมด.</p>
+                <p>รหัสผ่านเริ่มต้นสำหรับระบบแอดมิน: <span class="font-mono bg-stone-100 text-stone-600 px-2 py-0.5 rounded">1234</span></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ========================================== -->
+    <!-- MODALS: PRODUCT DETAIL, CART, ADMIN PANEL  -->
+    <!-- ========================================== -->
+
+    <!-- 1. Product Detail Modal -->
+    <div id="product-detail-modal" class="fixed inset-0 z-50 hidden bg-stone-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl border border-honey-100 animate-[fadeIn_0.2s_ease-out]">
+            <div class="grid grid-cols-1 md:grid-cols-2">
+                <div class="bg-honey-50 h-64 md:h-auto relative">
+                    <img id="modal-prod-img" src="" alt="" class="w-full h-full object-cover">
+                    <span id="modal-prod-badge" class="absolute top-4 left-4 bg-honey-500 text-white text-xs font-bold px-3 py-1 rounded-full shadow">ขายดี</span>
+                </div>
+                <div class="p-6 sm:p-8 flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-start gap-2">
+                            <span id="modal-prod-cat" class="text-xs font-semibold text-honey-600 bg-honey-50 px-2.5 py-1 rounded-lg">หมวดหมู่</span>
+                            <button onclick="closeModal('product-detail-modal')" class="text-stone-400 hover:text-stone-700 p-1">
+                                <i class="fa-solid fa-xmark text-xl"></i>
+                            </button>
+                        </div>
+                        <h3 id="modal-prod-name" class="text-2xl font-bold text-stone-900 mt-3">ชื่อสินค้า</h3>
+                        <p id="modal-prod-weight" class="text-sm text-stone-400 mt-1">ปริมาณสุทธิ 500 กรัม</p>
+                        <p id="modal-prod-price" class="text-2xl font-bold text-honey-600 mt-4">฿250</p>
+                        <p id="modal-prod-desc" class="text-sm text-stone-600 mt-4 leading-relaxed">รายละเอียดสินค้า...</p>
+                    </div>
+                    
+                    <div class="mt-6 pt-4 border-t border-stone-100 flex gap-3">
+                        <button id="modal-add-cart-btn" class="flex-1 py-3 px-4 rounded-xl bg-honey-500 hover:bg-honey-600 text-white font-semibold shadow-md shadow-honey-200 transition-all flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-cart-plus"></i>
+                            <span>เพิ่มลงตะกร้า</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. Shopping Cart Modal -->
+    <div id="cart-modal" class="fixed inset-0 z-50 hidden bg-stone-900/60 backdrop-blur-sm flex justify-end">
+        <div class="bg-white w-full max-w-md h-full flex flex-col shadow-2xl">
+            <div class="p-6 border-b border-honey-100 flex justify-between items-center bg-honey-50/50">
+                <div class="flex items-center gap-2.5">
+                    <i class="fa-solid fa-basket-shopping text-honey-600 text-xl"></i>
+                    <h3 class="font-bold text-xl text-stone-900">ตะกร้าสินค้าของคุณ</h3>
+                </div>
+                <button onclick="toggleCartModal()" class="p-2 text-stone-400 hover:text-stone-700 rounded-xl hover:bg-white">
+                    <i class="fa-solid fa-xmark text-xl"></i>
+                </button>
+            </div>
+
+            <div id="cart-items-container" class="flex-1 overflow-y-auto p-6 space-y-4">
+                <!-- Cart items rendered here -->
+            </div>
+
+            <div class="p-6 border-t border-honey-100 bg-cream space-y-4">
+                <div class="flex justify-between items-center text-lg font-bold">
+                    <span class="text-stone-700">ยอดรวมทั้งหมด</span>
+                    <span id="cart-total-price" class="text-2xl text-honey-700">฿0</span>
+                </div>
+                <button onclick="checkoutOrder()" class="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-honey-500 to-amber-600 hover:from-honey-600 hover:to-amber-700 text-white font-bold shadow-lg shadow-honey-200 transition-all flex items-center justify-center gap-2">
+                    <i class="fa-brands fa-line text-xl"></i>
+                    <span>สรุปรายการสั่งซื้อ</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. Admin Login Modal -->
+    <div id="admin-login-modal" class="fixed inset-0 z-50 hidden bg-stone-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-8 shadow-2xl border border-honey-100 text-center">
+            <div class="w-16 h-16 rounded-2xl bg-honey-100 text-honey-600 flex items-center justify-center text-2xl mx-auto mb-4">
+                <i class="fa-solid fa-lock"></i>
+            </div>
+            <h3 class="text-2xl font-bold text-stone-900">เข้าสู่ระบบแอดมิน</h3>
+            <p class="text-sm text-stone-500 mt-1">กรอกรหัสผ่านเพื่อแก้ไขข้อมูลร้านค้า (ค่าเริ่มต้น: 1234)</p>
+            
+            <form onsubmit="handleAdminLogin(event)" class="mt-6 space-y-4">
+                <input type="password" id="admin-password-input" placeholder="รหัสผ่านแอดมิน" required
+                       class="w-full px-4 py-3 rounded-xl border border-stone-200 focus:border-honey-500 focus:ring-2 focus:ring-honey-200 outline-none text-center text-lg tracking-widest">
+                <div class="flex gap-2">
+                    <button type="button" onclick="closeModal('admin-login-modal')" class="flex-1 py-3 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 font-medium transition-colors">ยกเลิก</button>
+                    <button type="submit" class="flex-1 py-3 rounded-xl bg-honey-600 hover:bg-honey-700 text-white font-semibold shadow-md transition-colors">เข้าสู่ระบบ</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 4. Admin Dashboard Modal (Full CMS Control) -->
+    <div id="admin-dashboard-modal" class="fixed inset-0 z-50 hidden bg-stone-900/70 backdrop-blur-sm flex items-center justify-center p-2 sm:p-6">
+        <div class="bg-white rounded-3xl max-w-5xl w-full h-[92vh] flex flex-col shadow-2xl overflow-hidden border border-honey-200">
+            <!-- Admin Header -->
+            <div class="px-6 py-4 bg-stone-900 text-white flex justify-between items-center">
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-xl bg-honey-500 flex items-center justify-center text-white">
+                        <i class="fa-solid fa-sliders"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-lg leading-tight">ระบบจัดการหลังบ้าน (Admin CMS)</h3>
+                        <p class="text-xs text-stone-400">แก้ไขข้อมูลหน้าเว็บและจัดการสินค้าได้ทันที (บันทึกอัตโนมัติในเบราว์เซอร์)</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button onclick="resetToDefaultData()" class="px-3 py-1.5 rounded-xl bg-red-500/20 hover:bg-red-500/30 text-red-300 text-xs font-medium border border-red-500/30 transition-colors" title="คืนค่าเริ่มต้นทั้งหมด">
+                        <i class="fa-solid fa-rotate-left mr-1"></i> คืนค่าเริ่มต้น
+                    </button>
+                    <button onclick="closeModal('admin-dashboard-modal')" class="p-2 text-stone-400 hover:text-white rounded-xl">
+                        <i class="fa-solid fa-xmark text-xl"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Admin Tabs -->
+            <div class="flex border-b border-stone-200 bg-stone-50 px-6 pt-3 gap-2">
+                <button onclick="switchAdminTab('products')" id="tab-btn-products" class="admin-tab-btn px-5 py-2.5 rounded-t-xl font-semibold text-sm bg-white text-honey-700 border-t border-x border-stone-200 -mb-px">
+                    <i class="fa-solid fa-jar mr-1.5"></i> จัดการสินค้า (เพิ่ม/ลบ/แก้ไข)
+                </button>
+                <button onclick="switchAdminTab('site')" id="tab-btn-site" class="admin-tab-btn px-5 py-2.5 rounded-t-xl font-semibold text-sm text-stone-500 hover:text-stone-800">
+                    <i class="fa-solid fa-pen-to-square mr-1.5"></i> แก้ไของค์ประกอบหน้าเว็บ
+                </button>
+            </div>
+
+            <!-- Admin Body -->
+            <div class="flex-1 overflow-y-auto p-6 bg-white">
+                
+                <!-- TAB 1: Manage Products -->
+                <div id="admin-tab-products" class="space-y-8">
+                    <!-- Add / Edit Product Form -->
+                    <div class="bg-honey-50/70 p-6 rounded-2xl border border-honey-200">
+                        <h4 id="product-form-title" class="font-bold text-lg text-honey-900 mb-4 flex items-center gap-2">
+                            <i class="fa-solid fa-plus-circle text-honey-600"></i>
+                            <span>เพิ่มสินค้าใหม่</span>
+                        </h4>
+                        <form id="admin-product-form" onsubmit="saveProductForm(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                            <input type="hidden" id="edit-prod-id">
+                            
+                            <div>
+                                <label class="block text-xs font-semibold text-stone-700 mb-1">ชื่อสินค้า *</label>
+                                <input type="text" id="prod-name" required placeholder="เช่น น้ำผึ้งดอกลำไยแท้ 100%" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 bg-white text-sm focus:border-honey-500 outline-none">
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-semibold text-stone-700 mb-1">ราคา (บาท) *</label>
+                                <input type="number" id="prod-price" required min="1" placeholder="250" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 bg-white text-sm focus:border-honey-500 outline-none">
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-semibold text-stone-700 mb-1">ปริมาณ / ขนาด *</label>
+                                <input type="text" id="prod-weight" required placeholder="เช่น ขวดแก้ว 500 กรัม" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 bg-white text-sm focus:border-honey-500 outline-none">
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-semibold text-stone-700 mb-1">หมวดหมู่</label>
+                                <select id="prod-category" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 bg-white text-sm focus:border-honey-500 outline-none">
+                                    <option value="ดอกลำไย">ดอกลำไย</option>
+                                    <option value="ดอกไม้ป่า">ดอกไม้ป่า</option>
+                                    <option value="รวงผึ้ง">รวงผึ้ง</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-semibold text-stone-700 mb-1">ป้ายกำกับ (Badge)</label>
+                                <input type="text" id="prod-badge" placeholder="เช่น ขายดี, แนะนำ, เก็บใหม่" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 bg-white text-sm focus:border-honey-500 outline-none">
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-semibold text-stone-700 mb-1">ลิงก์รูปภาพ (URL) หรืออัปโหลดไฟล์</label>
+                                <div class="flex gap-2">
+                                    <input type="text" id="prod-image" placeholder="https://..." class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 bg-white text-sm focus:border-honey-500 outline-none">
+                                    <label class="cursor-pointer px-3 py-2.5 rounded-xl bg-white border border-stone-200 hover:bg-stone-50 text-stone-600 text-xs flex items-center justify-center shrink-0" title="อัปโหลดรูปจากเครื่อง">
+                                        <i class="fa-solid fa-upload"></i>
+                                        <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(event, 'prod-image')">
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="sm:col-span-2 lg:col-span-3">
+                                <label class="block text-xs font-semibold text-stone-700 mb-1">คำอธิบายสินค้า *</label>
+                                <textarea id="prod-desc" rows="2" required placeholder="อธิบายรสชาติ กลิ่นหอม และสรรพคุณของน้ำผึ้ง..." class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 bg-white text-sm focus:border-honey-500 outline-none"></textarea>
+                            </div>
+
+                            <div class="sm:col-span-2 lg:col-span-3 flex justify-end gap-2 pt-2">
+                                <button type="button" id="cancel-edit-prod-btn" onclick="resetProductForm()" class="hidden px-5 py-2.5 rounded-xl bg-stone-200 hover:bg-stone-300 text-stone-700 text-sm font-medium">ยกเลิกการแก้ไข</button>
+                                <button type="submit" class="px-6 py-2.5 rounded-xl bg-honey-600 hover:bg-honey-700 text-white text-sm font-semibold shadow-sm flex items-center gap-2">
+                                    <i class="fa-solid fa-save"></i>
+                                    <span id="save-prod-btn-text">บันทึกสินค้า</span>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Existing Products List -->
+                    <div>
+                        <h4 class="font-bold text-lg text-stone-800 mb-4">รายการสินค้าทั้งหมดในร้าน (<span id="admin-prod-count">0</span> รายการ)</h4>
+                        <div id="admin-products-list" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <!-- Admin Product Items Injected Here -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 2: Edit Site Elements -->
+                <div id="admin-tab-site" class="hidden space-y-6">
+                    <form onsubmit="saveSiteSettings(event)" class="space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <!-- Brand & Hero Settings -->
+                            <div class="bg-stone-50 p-5 rounded-2xl border border-stone-200 space-y-4">
+                                <h4 class="font-bold text-stone-800 border-b border-stone-200 pb-2">ส่วนหัวเว็บไซต์ (Hero Section)</h4>
+                                
+                                <div>
+                                    <label class="block text-xs font-semibold text-stone-700 mb-1">ชื่อร้านค้า (Brand Name)</label>
+                                    <input type="text" id="set-brand-name" class="w-full px-3.5 py-2 rounded-xl border border-stone-200 bg-white text-sm">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-stone-700 mb-1">ข้อความป้ายด้านบน (Hero Badge)</label>
+                                    <input type="text" id="set-hero-badge" class="w-full px-3.5 py-2 rounded-xl border border-stone-200 bg-white text-sm">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-stone-700 mb-1">หัวข้อหลัก (Hero Title)</label>
+                                    <input type="text" id="set-hero-title" class="w-full px-3.5 py-2 rounded-xl border border-stone-200 bg-white text-sm">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-stone-700 mb-1">คำบรรยายรอง (Hero Subtitle)</label>
+                                    <textarea id="set-hero-subtitle" rows="3" class="w-full px-3.5 py-2 rounded-xl border border-stone-200 bg-white text-sm"></textarea>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-stone-700 mb-1">รูปภาพหลักหน้าแรก (URL หรืออัปโหลด)</label>
+                                    <div class="flex gap-2">
+                                        <input type="text" id="set-hero-image" class="w-full px-3.5 py-2 rounded-xl border border-stone-200 bg-white text-sm">
+                                        <label class="cursor-pointer px-3 py-2 rounded-xl bg-white border border-stone-200 hover:bg-stone-100 text-stone-600 text-xs flex items-center justify-center shrink-0">
+                                            <i class="fa-solid fa-upload"></i>
+                                            <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(event, 'set-hero-image')">
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Contact & Footer Settings -->
+                            <div class="bg-stone-50 p-5 rounded-2xl border border-stone-200 space-y-4">
+                                <h4 class="font-bold text-stone-800 border-b border-stone-200 pb-2">ข้อมูลติดต่อและท้ายเว็บ (Contact & Footer)</h4>
+                                
+                                <div>
+                                    <label class="block text-xs font-semibold text-stone-700 mb-1">คำอธิบายเกี่ยวกับร้าน</label>
+                                    <textarea id="set-footer-about" rows="3" class="w-full px-3.5 py-2 rounded-xl border border-stone-200 bg-white text-sm"></textarea>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-stone-700 mb-1">เบอร์โทรศัพท์ติดต่อ</label>
+                                    <input type="text" id="set-contact-phone" class="w-full px-3.5 py-2 rounded-xl border border-stone-200 bg-white text-sm">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-stone-700 mb-1">LINE ID สำหรับสั่งซื้อ</label>
+                                    <input type="text" id="set-contact-line" class="w-full px-3.5 py-2 rounded-xl border border-stone-200 bg-white text-sm">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-stone-700 mb-1">ที่อยู่ฟาร์ม / ร้านค้า</label>
+                                    <input type="text" id="set-contact-address" class="w-full px-3.5 py-2 rounded-xl border border-stone-200 bg-white text-sm">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-stone-700 mb-1">เปลี่ยนรหัสผ่านแอดมิน</label>
+                                    <input type="text" id="set-admin-password" class="w-full px-3.5 py-2 rounded-xl border border-stone-200 bg-white text-sm font-mono">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex justify-end">
+                            <button type="submit" class="px-8 py-3 rounded-2xl bg-honey-600 hover:bg-honey-700 text-white font-bold shadow-lg shadow-honey-200 transition-all flex items-center gap-2">
+                                <i class="fa-solid fa-check-circle"></i>
+                                <span>บันทึกการตั้งค่าหน้าเว็บทั้งหมด</span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Application Logic -->
+    <script>
+        // ==========================================
+        // 1. DEFAULT DATA & STATE MANAGEMENT
+        // ==========================================
+        const DEFAULT_DATA = {
+            adminPassword: "1234",
+            siteConfig: {
+                brandName: "Golden Nectar",
+                heroBadge: "รับประกันน้ำผึ้งแท้ 100% ไม่ผสมน้ำตาล",
+                heroTitle: "ความหวานบริสุทธิ์จาก เกสรดอกไม้ป่า สู่ขวดแก้ว",
+                heroSubtitle: "คัดสรรน้ำผึ้งคุณภาพเยี่ยมจากฟาร์มผึ้งธรรมชาติทางภาคเหนือ ผ่านกระบวนการเก็บเกี่ยวอย่างพิถีพิถัน คงคุณค่าทางสารอาหาร วิตามิน และเอนไซม์ธรรมชาติไว้อย่างครบถ้วน",
+                heroImage: "https://images.unsplash.com/photo-1587049352846-4a222e784d38?auto=format&fit=crop&w=800&q=80",
+                footerAbout: "ผู้ผลิตและจัดจำหน่ายน้ำผึ้งแท้ 100% จากธรรมชาติ ส่งตรงจากฟาร์มผึ้งคุณภาพถึงมือคุณ เพื่อสุขภาพที่ดีในทุกๆ วัน",
+                contactPhone: "089-123-4567",
+                contactLine: "@goldenhoney100",
+                contactAddress: "อ.เมือง จ.ลำปาง 52000 (ฟาร์มผึ้งธรรมชาติภาคเหนือ)"
+            },
+            products: [
+                {
+                    id: "prod-1",
+                    name: "น้ำผึ้งดอกลำไยแท้ 100%",
+                    price: 250,
+                    weight: "ขวดแก้ว 500 กรัม",
+                    category: "ดอกลำไย",
+                    badge: "ขายดีอันดับ 1",
+                    image: "https://images.unsplash.com/photo-1558642452-9d2a7deb7f62?auto=format&fit=crop&w=600&q=80",
+                    desc: "น้ำผึ้งแท้จากเกสรดอกลำไยธรรมชาติ กลิ่นหอมละมุนเป็นเอกลักษณ์ รสชาติหวานนุ่มชุ่มคอ สีเหลืองอำพันสวยงาม เหมาะสำหรับชงเครื่องดื่มและบำรุงร่างกาย"
+                },
+                {
+                    id: "prod-2",
+                    name: "น้ำผึ้งป่าเดือน 5 บริสุทธิ์",
+                    price: 390,
+                    weight: "ขวดแก้ว 500 กรัม",
+                    category: "ดอกไม้ป่า",
+                    badge: "หายาก / แนะนำ",
+                    image: "https://images.unsplash.com/photo-1471943311424-646960669fbc?auto=format&fit=crop&w=600&q=80",
+                    desc: "น้ำผึ้งจากเกสรดอกไม้นานาพรรณในป่าธรรมชาติช่วงฤดูแล้ง (เดือน 5) มีความเข้มข้นสูง ความชื้นต่ำ อุดมไปด้วยสารต้านอนุมูลอิสระและวิตามินเข้มข้น"
+                },
+                {
+                    id: "prod-3",
+                    name: "รวงผึ้งสดแท้จากฟาร์ม (Honeycomb)",
+                    price: 320,
+                    weight: "กล่องบรรจุ 300 กรัม",
+                    category: "รวงผึ้ง",
+                    badge: "สดใหม่จากรัง",
+                    image: "https://images.unsplash.com/photo-1589733955941-5eeaf752f6dd?auto=format&fit=crop&w=600&q=80",
+                    desc: "รวงผึ้งธรรมชาติแท้ 100% ตัดสดใหม่จากคอนผึ้ง ไม่ผ่านการบีบหรือกรอง สามารถเคี้ยวทานได้ทั้งรวง หอมหวานชุ่มฉ่ำ อุดมด้วยไขผึ้งและเกสรธรรมชาติ"
+                }
+            ]
+        };
+
+        let appData = {};
+        let cart = [];
+        let currentFilter = 'all';
+        let isAdminLoggedIn = false;
+
+        // ==========================================
+        // 2. INITIALIZATION & STORAGE
+        // ==========================================
+        function initApp() {
+            try {
+                const savedData = localStorage.getItem('golden_nectar_store_v1');
+                if (savedData) {
+                    appData = JSON.parse(savedData);
+                } else {
+                    appData = JSON.parse(JSON.stringify(DEFAULT_DATA));
+                    saveDataToStorage();
+                }
+            } catch (e) {
+                console.error("Storage Error:", e);
+                appData = JSON.parse(JSON.stringify(DEFAULT_DATA));
+            }
+
+            renderSiteContent();
+            renderProducts();
+            updateCartUI();
+            initScrollReveal();
+        }
+
+        function saveDataToStorage() {
+            try {
+                localStorage.setItem('golden_nectar_store_v1', JSON.stringify(appData));
+            } catch (e) {
+                showToast("พื้นที่จัดเก็บเต็ม รูปภาพอาจมีขนาดใหญ่เกินไป", "error");
+            }
+        }
+
+        // ==========================================
+        // 3. RENDER UI FUNCTIONS
+        // ==========================================
+        function renderSiteContent() {
+            const cfg = appData.siteConfig;
+            document.title = `${cfg.brandName} - น้ำผึ้งแท้ 100%`;
+            document.getElementById('nav-brand-name').textContent = cfg.brandName;
+            document.getElementById('footer-brand-name').textContent = cfg.brandName;
+            document.getElementById('copyright-name').textContent = cfg.brandName;
+            
+            document.getElementById('hero-badge').textContent = cfg.heroBadge;
+            document.getElementById('hero-title').textContent = cfg.heroTitle;
+            document.getElementById('hero-subtitle').textContent = cfg.heroSubtitle;
+            document.getElementById('hero-image').src = cfg.heroImage;
+            
+            document.getElementById('footer-about').textContent = cfg.footerAbout;
+            document.getElementById('contact-phone').textContent = cfg.contactPhone;
+            document.getElementById('contact-line').textContent = cfg.contactLine;
+            document.getElementById('contact-address').textContent = cfg.contactAddress;
+        }
+
+        function renderProducts() {
+            const grid = document.getElementById('products-grid');
+            grid.innerHTML = '';
+
+            const filtered = currentFilter === 'all' 
+                ? appData.products 
+                : appData.products.filter(p => p.category === currentFilter);
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full text-center py-16 bg-white rounded-3xl border border-honey-100">
+                        <i class="fa-solid fa-jar-wheat text-4xl text-honey-300 mb-3"></i>
+                        <p class="text-stone-500">ไม่พบสินค้าในหมวดหมู่นี้</p>
+                    </div>
+                `;
+                return;
+            }
+
+            filtered.forEach(prod => {
+                const badgeHTML = prod.badge 
+                    ? `<span class="absolute top-4 left-4 bg-honey-500 text-white text-xs font-bold px-3 py-1.5 rounded-full shadow-md">${prod.badge}</span>` 
+                    : '';
+
+                const card = document.createElement('div');
+                card.className = "group bg-white rounded-3xl border border-honey-100 overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between";
+                card.innerHTML = `
+                    <div>
+                        <div class="relative h-64 bg-honey-50 overflow-hidden cursor-pointer" onclick="openProductDetail('${prod.id}')">
+                            <img src="${prod.image}" 
+                                 onerror="this.src='https://placehold.co/600x400/FEF3C7/B45309?text=Pure+Honey'" 
+                                 alt="${prod.name}" 
+                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            ${badgeHTML}
+                        </div>
+                        <div class="p-6">
+                            <div class="flex justify-between items-center text-xs text-stone-400 mb-2">
+                                <span class="font-semibold text-honey-600 bg-honey-50 px-2.5 py-1 rounded-lg">${prod.category}</span>
+                                <span>${prod.weight}</span>
+                            </div>
+                            <h3 onclick="openProductDetail('${prod.id}')" class="text-xl font-bold text-stone-900 group-hover:text-honey-600 transition-colors cursor-pointer line-clamp-1">${prod.name}</h3>
+                            <p class="text-stone-500 text-sm mt-2 line-clamp-2 leading-relaxed">${prod.desc}</p>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6 pt-2 flex items-center justify-between border-t border-stone-50">
+                        <div>
+                            <span class="text-xs text-stone-400 block">ราคา</span>
+                            <span class="text-2xl font-bold text-honey-700">฿${Number(prod.price).toLocaleString()}</span>
+                        </div>
+                        <div class="flex gap-2">
+                            <button onclick="openProductDetail('${prod.id}')" class="p-3 rounded-xl bg-honey-50 hover:bg-honey-100 text-honey-700 transition-colors" title="ดูรายละเอียด">
+                                <i class="fa-solid fa-eye"></i>
+                            </button>
+                            <button onclick="addToCart('${prod.id}')" class="px-4 py-3 rounded-xl bg-honey-500 hover:bg-honey-600 text-white font-semibold text-sm shadow-md shadow-honey-200 transition-all flex items-center gap-2">
+                                <i class="fa-solid fa-cart-plus"></i>
+                                <span>ใส่ตะกร้า</span>
+                            </button>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function filterProducts(category) {
+            currentFilter = category;
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                if (btn.textContent.includes(category) || (category === 'all' && btn.textContent === 'ทั้งหมด')) {
+                    btn.className = "filter-btn active px-4 py-2 rounded-xl text-sm font-medium bg-honey-600 text-white shadow-sm transition-all";
+                } else {
+                    btn.className = "filter-btn px-4 py-2 rounded-xl text-sm font-medium bg-white text-stone-600 hover:bg-honey-100 border border-honey-200 transition-all";
+                }
+            });
+            renderProducts();
+        }
+
+        // ==========================================
+        // 4. PRODUCT DETAIL & SHOPPING CART
+        // ==========================================
+        function openProductDetail(id) {
+            const prod = appData.products.find(p => p.id === id);
+            if (!prod) return;
+
+            document.getElementById('modal-prod-img').src = prod.image;
+            document.getElementById('modal-prod-cat').textContent = prod.category;
+            document.getElementById('modal-prod-name').textContent = prod.name;
+            document.getElementById('modal-prod-weight').textContent = prod.weight;
+            document.getElementById('modal-prod-price').textContent = `฿${Number(prod.price).toLocaleString()}`;
+            document.getElementById('modal-prod-desc').textContent = prod.desc;
+            
+            const badgeEl = document.getElementById('modal-prod-badge');
+            if (prod.badge) {
+                badgeEl.textContent = prod.badge;
+                badgeEl.classList.remove('hidden');
+            } else {
+                badgeEl.classList.add('hidden');
+            }
+
+            document.getElementById('modal-add-cart-btn').onclick = () => {
+                addToCart(prod.id);
+                closeModal('product-detail-modal');
+            };
+
+            document.getElementById('product-detail-modal').classList.remove('hidden');
+        }
+
+        function addToCart(id) {
+            const prod = appData.products.find(p => p.id === id);
+            if (!prod) return;
+
+            const existing = cart.find(item => item.id === id);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({ ...prod, qty: 1 });
+            }
+
+            updateCartUI();
+            showToast(`เพิ่ม "${prod.name}" ลงตะกร้าแล้ว`);
+        }
+
+        function updateCartQty(id, delta) {
+            const idx = cart.findIndex(item => item.id === id);
+            if (idx === -1) return;
+
+            cart[idx].qty += delta;
+            if (cart[idx].qty <= 0) {
+                cart.splice(idx, 1);
+            }
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+            document.getElementById('cart-badge').textContent = totalQty;
+
+            const container = document.getElementById('cart-items-container');
+            const totalEl = document.getElementById('cart-total-price');
+
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-16 text-stone-400">
+                        <i class="fa-solid fa-basket-shopping text-5xl mb-3 text-honey-200"></i>
+                        <p>ยังไม่มีสินค้าในตะกร้า</p>
+                    </div>
+                `;
+                totalEl.textContent = '฿0';
+                return;
+            }
+
+            let totalPrice = 0;
+            container.innerHTML = '';
+
+            cart.forEach(item => {
+                totalPrice += item.price * item.qty;
+                const el = document.createElement('div');
+                el.className = "flex gap-4 bg-honey-50/50 p-3 rounded-2xl border border-honey-100 items-center";
+                el.innerHTML = `
+                    <img src="${item.image}" class="w-16 h-16 rounded-xl object-cover bg-white">
+                    <div class="flex-1 min-w-0">
+                        <h4 class="font-bold text-sm text-stone-800 truncate">${item.name}</h4>
+                        <p class="text-xs text-stone-400">${item.weight}</p>
+                        <p class="font-bold text-honey-600 text-sm mt-1">฿${(item.price * item.qty).toLocaleString()}</p>
+                    </div>
+                    <div class="flex items-center gap-2 bg-white px-2 py-1 rounded-xl border border-stone-200">
+                        <button onclick="updateCartQty('${item.id}', -1)" class="w-6 h-6 text-stone-500 hover:text-honey-600 font-bold">-</button>
+                        <span class="text-sm font-semibold w-5 text-center">${item.qty}</span>
+                        <button onclick="updateCartQty('${item.id}', 1)" class="w-6 h-6 text-stone-500 hover:text-honey-600 font-bold">+</button>
+                    </div>
+                `;
+                container.appendChild(el);
+            });
+
+            totalEl.textContent = `฿${totalPrice.toLocaleString()}`;
+        }
+
+        function toggleCartModal() {
+            document.getElementById('cart-modal').classList.toggle('hidden');
+        }
+
+        function checkoutOrder() {
+            if (cart.length === 0) {
+                showToast("กรุณาเลือกสินค้าก่อนทำการสั่งซื้อ", "error");
+                return;
+            }
+            const summary = cart.map(i => `- ${i.name} (${i.qty} ชิ้น)`).join('\n');
+            const total = cart.reduce((sum, i) => sum + (i.price * i.qty), 0);
+            
+            // Copy order summary to clipboard using fallback execCommand
+            const textToCopy = `สั่งซื้อสินค้าจากร้าน ${appData.siteConfig.brandName}:\n${summary}\nยอดรวม: ฿${total.toLocaleString()}`;
+            const tempInput = document.createElement('textarea');
+            tempInput.value = textToCopy;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+
+            showToast(`คัดลอกรายการสั่งซื้อแล้ว! กรุณาส่งไปที่ LINE: ${appData.siteConfig.contactLine}`);
+            cart = [];
+            updateCartUI();
+            toggleCartModal();
+        }
+
+        // ==========================================
+        // 5. ADMIN PANEL & CMS CONTROLS
+        // ==========================================
+        function openAdminAuthOrPanel() {
+            if (isAdminLoggedIn) {
+                openAdminDashboard();
+            } else {
+                document.getElementById('admin-password-input').value = '';
+                document.getElementById('admin-login-modal').classList.remove('hidden');
+            }
+        }
+
+        function handleAdminLogin(e) {
+            e.preventDefault();
+            const inputPass = document.getElementById('admin-password-input').value;
+            if (inputPass === appData.adminPassword) {
+                isAdminLoggedIn = true;
+                closeModal('admin-login-modal');
+                openAdminDashboard();
+                showToast("เข้าสู่ระบบแอดมินสำเร็จ");
+            } else {
+                showToast("รหัสผ่านไม่ถูกต้อง (ค่าเริ่มต้นคือ 1234)", "error");
+            }
+        }
+
+        function openAdminDashboard() {
+            renderAdminProductsList();
+            loadSiteSettingsToForm();
+            document.getElementById('admin-dashboard-modal').classList.remove('hidden');
+        }
+
+        function switchAdminTab(tabName) {
+            const prodTab = document.getElementById('admin-tab-products');
+            const siteTab = document.getElementById('admin-tab-site');
+            const btnProd = document.getElementById('tab-btn-products');
+            const btnSite = document.getElementById('tab-btn-site');
+
+            if (tabName === 'products') {
+                prodTab.classList.remove('hidden');
+                siteTab.classList.add('hidden');
+                btnProd.className = "admin-tab-btn px-5 py-2.5 rounded-t-xl font-semibold text-sm bg-white text-honey-700 border-t border-x border-stone-200 -mb-px";
+                btnSite.className = "admin-tab-btn px-5 py-2.5 rounded-t-xl font-semibold text-sm text-stone-500 hover:text-stone-800";
+            } else {
+                prodTab.classList.add('hidden');
+                siteTab.classList.remove('hidden');
+                btnSite.className = "admin-tab-btn px-5 py-2.5 rounded-t-xl font-semibold text-sm bg-white text-honey-700 border-t border-x border-stone-200 -mb-px";
+                btnProd.className = "admin-tab-btn px-5 py-2.5 rounded-t-xl font-semibold text-sm text-stone-500 hover:text-stone-800";
+            }
+        }
+
+        // Handle Image Upload (Convert to compressed DataURL for LocalStorage)
+        function handleImageUpload(event, targetInputId) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = new Image();
+                img.onload = function() {
+                    const canvas = document.createElement('canvas');
+                    const MAX_WIDTH = 800;
+                    const scaleSize = MAX_WIDTH / img.width;
+                    canvas.width = MAX_WIDTH;
+                    canvas.height = img.height * scaleSize;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                    const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.8);
+                    document.getElementById(targetInputId).value = compressedDataUrl;
+                    showToast("อัปโหลดรูปภาพเรียบร้อยแล้ว");
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        // CRUD Products in Admin
+        function renderAdminProductsList() {
+            const list = document.getElementById('admin-products-list');
+            document.getElementById('admin-prod-count').textContent = appData.products.length;
+            list.innerHTML = '';
+
+            appData.products.forEach(prod => {
+                const item = document.createElement('div');
+                item.className = "flex items-center justify-between gap-3 p-3.5 rounded-2xl border border-stone-200 bg-stone-50/50 hover:bg-white transition-colors";
+                item.innerHTML = `
+                    <div class="flex items-center gap-3 min-w-0">
+                        <img src="${prod.image}" class="w-14 h-14 rounded-xl object-cover bg-honey-100 shrink-0">
+                        <div class="min-w-0">
+                            <h5 class="font-bold text-sm text-stone-800 truncate">${prod.name}</h5>
+                            <p class="text-xs text-stone-500">${prod.category} • ${prod.weight}</p>
+                            <p class="text-sm font-bold text-honey-600">฿${Number(prod.price).toLocaleString()}</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                        <button onclick="editProductInAdmin('${prod.id}')" class="p-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-800 text-xs font-medium transition-colors" title="แก้ไข">
+                            <i class="fa-solid fa-pen"></i>
+                        </button>
+                        <button onclick="deleteProductInAdmin('${prod.id}')" class="p-2 rounded-xl bg-red-100 hover:bg-red-200 text-red-700 text-xs font-medium transition-colors" title="ลบสินค้า">
+                            <i class="fa-solid fa-trash"></i>
+                        </button>
+                    </div>
+                `;
+                list.appendChild(item);
+            });
+        }
+
+        function saveProductForm(e) {
+            e.preventDefault();
+            const editId = document.getElementById('edit-prod-id').value;
+            const productObj = {
+                id: editId || 'prod-' + Date.now(),
+                name: document.getElementById('prod-name').value.trim(),
+                price: Number(document.getElementById('prod-price').value),
+                weight: document.getElementById('prod-weight').value.trim(),
+                category: document.getElementById('prod-category').value,
+                badge: document.getElementById('prod-badge').value.trim(),
+                image: document.getElementById('prod-image').value.trim() || 'https://placehold.co/600x400/FEF3C7/B45309?text=Pure+Honey+100%25',
+                desc: document.getElementById('prod-desc').value.trim()
+            };
+
+            if (editId) {
+                const idx = appData.products.findIndex(p => p.id === editId);
+                if (idx !== -1) appData.products[idx] = productObj;
+                showToast("อัปเดตข้อมูลสินค้าเรียบร้อยแล้ว");
+            } else {
+                appData.products.unshift(productObj);
+                showToast("เพิ่มสินค้าใหม่เรียบร้อยแล้ว");
+            }
+
+            saveDataToStorage();
+            renderProducts();
+            renderAdminProductsList();
+            resetProductForm();
+        }
+
+        function editProductInAdmin(id) {
+            const prod = appData.products.find(p => p.id === id);
+            if (!prod) return;
+
+            document.getElementById('edit-prod-id').value = prod.id;
+            document.getElementById('prod-name').value = prod.name;
+            document.getElementById('prod-price').value = prod.price;
+            document.getElementById('prod-weight').value = prod.weight;
+            document.getElementById('prod-category').value = prod.category;
+            document.getElementById('prod-badge').value = prod.badge || '';
+            document.getElementById('prod-image').value = prod.image;
+            document.getElementById('prod-desc').value = prod.desc;
+
+            document.getElementById('product-form-title').innerHTML = `<i class="fa-solid fa-pen-to-square text-amber-600"></i> <span>กำลังแก้ไขสินค้า: ${prod.name}</span>`;
+            document.getElementById('save-prod-btn-text').textContent = "บันทึกการแก้ไข";
+            document.getElementById('cancel-edit-prod-btn').classList.remove('hidden');
+        }
+
+        function resetProductForm() {
+            document.getElementById('admin-product-form').reset();
+            document.getElementById('edit-prod-id').value = '';
+            document.getElementById('product-form-title').innerHTML = `<i class="fa-solid fa-plus-circle text-honey-600"></i> <span>เพิ่มสินค้าใหม่</span>`;
+            document.getElementById('save-prod-btn-text').textContent = "บันทึกสินค้า";
+            document.getElementById('cancel-edit-prod-btn').classList.add('hidden');
+        }
+
+        function deleteProductInAdmin(id) {
+            appData.products = appData.products.filter(p => p.id !== id);
+            saveDataToStorage();
+            renderProducts();
+            renderAdminProductsList();
+            showToast("ลบสินค้าออกจากร้านแล้ว");
+        }
+
+        // Site Settings in Admin
+        function loadSiteSettingsToForm() {
+            const cfg = appData.siteConfig;
+            document.getElementById('set-brand-name').value = cfg.brandName;
+            document.getElementById('set-hero-badge').value = cfg.heroBadge;
+            document.getElementById('set-hero-title').value = cfg.heroTitle;
+            document.getElementById('set-hero-subtitle').value = cfg.heroSubtitle;
+            document.getElementById('set-hero-image').value = cfg.heroImage;
+            document.getElementById('set-footer-about').value = cfg.footerAbout;
+            document.getElementById('set-contact-phone').value = cfg.contactPhone;
+            document.getElementById('set-contact-line').value = cfg.contactLine;
+            document.getElementById('set-contact-address').value = cfg.contactAddress;
+            document.getElementById('set-admin-password').value = appData.adminPassword;
+        }
+
+        function saveSiteSettings(e) {
+            e.preventDefault();
+            appData.siteConfig = {
+                brandName: document.getElementById('set-brand-name').value.trim(),
+                heroBadge: document.getElementById('set-hero-badge').value.trim(),
+                heroTitle: document.getElementById('set-hero-title').value.trim(),
+                heroSubtitle: document.getElementById('set-hero-subtitle').value.trim(),
+                heroImage: document.getElementById('set-hero-image').value.trim(),
+                footerAbout: document.getElementById('set-footer-about').value.trim(),
+                contactPhone: document.getElementById('set-contact-phone').value.trim(),
+                contactLine: document.getElementById('set-contact-line').value.trim(),
+                contactAddress: document.getElementById('set-contact-address').value.trim()
+            };
+            const newPass = document.getElementById('set-admin-password').value.trim();
+            if (newPass) appData.adminPassword = newPass;
+
+            saveDataToStorage();
+            renderSiteContent();
+            showToast("บันทึกการตั้งค่าหน้าเว็บไซต์เรียบร้อยแล้ว");
+        }
+
+        function resetToDefaultData() {
+            appData = JSON.parse(JSON.stringify(DEFAULT_DATA));
+            saveDataToStorage();
+            renderSiteContent();
+            renderProducts();
+            renderAdminProductsList();
+            loadSiteSettingsToForm();
+            showToast("คืนค่าข้อมูลเริ่มต้นทั้งหมดเรียบร้อยแล้ว");
+        }
+
+        // ==========================================
+        // 6. UTILITIES & ANIMATIONS
+        // ==========================================
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.add('hidden');
+        }
+
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const bgColor = type === 'error' ? 'bg-red-600' : 'bg-stone-900';
+            const icon = type === 'error' ? 'fa-circle-exclamation text-red-200' : 'fa-circle-check text-honey-400';
+            
+            toast.className = `${bgColor} text-white px-5 py-3.5 rounded-2xl shadow-xl flex items-center gap-3 text-sm font-medium transform transition-all duration-300 translate-y-4 opacity-0`;
+            toast.innerHTML = `<i class="fa-solid ${icon} text-lg"></i><span>${message}</span>`;
+            
+            container.appendChild(toast);
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-4', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('translate-y-4', 'opacity-0');
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        function initScrollReveal() {
+            const reveals = document.querySelectorAll('.reveal');
+            const revealOnScroll = () => {
+                const windowHeight = window.innerHeight;
+                reveals.forEach(el => {
+                    const elementTop = el.getBoundingClientRect().top;
+                    if (elementTop < windowHeight - 80) {
+                        el.classList.add('active');
+                    }
+                });
+            };
+            window.addEventListener('scroll', revealOnScroll);
+            revealOnScroll();
+        }
+
+        // Start App on Load
+        window.addEventListener('DOMContentLoaded', initApp);
+    </script>
+</body>
+</html>
